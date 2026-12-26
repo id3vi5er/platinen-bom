@@ -1,74 +1,105 @@
 # Platinen-BOM
 
-Macht aus einer KiCad-Platine eine HTML-Seite, die dich durch Heraussuchen, Bestücken und Durchmessen führt. Eine Datei je Platine, läuft offline im Browser und lässt sich komplett mit der Tastatur bedienen.
+[Deutsch](README.de.md)
 
-![Bestücken: Liste links, Zoom in der Mitte, Karte und Bauteil rechts](bilder/bestuecken.png)
+Turns a KiCad board into one HTML page that guides you through picking, placing and testing its parts by hand. The page works offline, needs nothing but a browser and can be used entirely from the keyboard. It speaks English and German.
 
-## Was es kann
+![Assemble: list on the left, zoom in the middle, map and part on the right](images/assemble.jpg)
 
-### Stückliste
-Alle Bauteile nach Art und Wert, zum Abhaken beim Heraussuchen. Auf Wunsch mit Lagerort und Bestand aus InvenTree.
+## What it does
 
-![Stückliste mit Lagerorten](bilder/stueckliste.png)
+**Parts list:** all parts by kind and value, to tick off while picking. Optionally with storage place and stock from your InvenTree server.
 
-### Bestücken
-Bauteil für Bauteil, gleiche Werte nacheinander. Die Karte zeigt, wo auf der Platine du gerade bist. Die Farben stehen für die Baugruppe im Schaltplan. (Bild ganz oben)
+![Parts list](images/parts-list.jpg)
 
-### Netze
-Netze einzeln hervorheben, eingeblendet lassen und umfärben. Die Oberseite ist grün, die Unterseite blau.
+**Assemble:** part by part, equal values in a row. The map shows where on the board you are, the colors show the functional block. (Picture at the top)
 
-![Netze auf beiden Seiten](bilder/netze.png)
+**Nets:** highlight nets, keep several visible and give them colors. The top side is green, the bottom side blue.
 
-### Testen
-Führt durch den Durchgangstest: Prüfspitzen auf A und B, dann „Piept“ oder „Piept nicht“, und es geht zur nächsten Messung.
+![Nets on both sides](images/nets.jpg)
 
-![Durchgangstest mit den Messpunkten A und B](bilder/testen.png)
+**Test:** a guided continuity test. Put the probes on A and B, press "Beeps" or "No beep", and it moves on to the next pair.
 
-Jeder Modus außer der Stückliste hat drei Ansichten: **Werkbank**, **Fokus** und **Beide Seiten**. Der Fortschritt bleibt im Browser gespeichert.
+![Continuity test with the points A and B](images/test.jpg)
 
-## Einrichten
+There are three views: **Workbench**, **Focus** and **Both sides**. Your progress is kept in the browser.
 
-Du brauchst Windows, KiCad und darin das Plugin [Interactive HTML BOM](https://github.com/openscopeproject/InteractiveHtmlBom) aus dem KiCad-Paketmanager. Getestet mit KiCad 10.
+## Install
+
+In KiCad, open the **Plugin and Content Manager**, choose **Manage…** and add this repository:
 
 ```
-git clone https://github.com/id3vi5er/platinen-bom.git
-cd platinen-bom
-python kicad-plugin/installieren.py
+https://raw.githubusercontent.com/id3vi5er/platinen-bom/main/repository/repository.json
 ```
 
-Danach KiCad neu starten. Den Ordner nicht verschieben, sonst das Installationsskript noch einmal ausführen.
+Select it, install **Platinen-BOM** and apply the changes. You can also download the zip from the [releases](https://github.com/id3vi5er/platinen-bom/releases) and use **Install from File…**.
 
-## Benutzen
+Made for KiCad 8 to 10, tested with KiCad 10 on Windows. No other plugin is needed.
 
-**In KiCad:** Platine speichern und im Platineneditor auf das Icon <img src="kicad-plugin/platinen_bom/icon.png" height="20" alt="Bestücken und Durchmessen"> klicken. Der Browser öffnet sich mit der fertigen Seite.
+## Use
 
-**Ohne KiCad-Fenster:** Die `.kicad_pcb` auf `Platine hierher ziehen.bat` ziehen, oder:
+Save the board and click <img src="platinen_bom/icon.png" height="20" alt="the Platinen-BOM icon"> in the PCB editor. The browser opens with the page. It is stored as `bom/assembly.html` next to the board, which itself is never changed. After changing the board, click again.
+
+**Without KiCad:** with Python 3.8 or newer, no packages needed:
 
 ```
-python erzeugen.py pfad/zur/platine.kicad_pcb
+python -m platinen_bom path/to/board.kicad_pcb --open
 ```
 
-Die Seite liegt danach als `bom/bestueckung.html` neben der Platine. Die Platine selbst wird nur gelesen. Nach Änderungen einfach neu erzeugen.
+On Windows you can also drag the board onto `Drop board here.bat`.
 
-## Tasten
+## Keys
 
-| Taste | Wirkung |
+| Key | Action |
 |---|---|
-| <kbd>S</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>T</kbd> | Stückliste, Bestücken, Netze, Testen |
-| <kbd>←</kbd> <kbd>→</kbd> | zurück, weiter |
-| <kbd>↑</kbd> <kbd>↓</kbd> | andere Bauteilsorte, anderes Netz oder andere Zeile |
-| <kbd>Leertaste</kbd> | erledigt, Netz einblenden oder „piept“ |
-| <kbd>X</kbd> | piept nicht |
-| <kbd>F</kbd> | Platine wenden |
-| <kbd>+</kbd> <kbd>−</kbd> | Zoom |
-| <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | Ansicht wechseln |
-| <kbd>C</kbd> | Farben |
-| <kbd>Esc</kbd> | Netz abwählen |
-| <kbd>D</kbd> | hell / dunkel |
+| <kbd>P</kbd> <kbd>A</kbd> <kbd>N</kbd> <kbd>T</kbd> | parts list, assemble, nets, test |
+| <kbd>←</kbd> <kbd>→</kbd> | previous, next |
+| <kbd>↑</kbd> <kbd>↓</kbd> | other kind of part, other net or other row |
+| <kbd>Space</kbd> | done, show net or "beeps" |
+| <kbd>X</kbd> | no beep |
+| <kbd>F</kbd> | flip the board |
+| <kbd>+</kbd> <kbd>−</kbd> | zoom |
+| <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | view |
+| <kbd>C</kbd> | colors |
+| <kbd>H</kbd> | hide all nets |
+| <kbd>Esc</kbd> | deselect net |
+| <kbd>D</kbd> | light / dark |
+| <kbd>L</kbd> | English / German |
 
-## Gut zu wissen
+## Settings
 
-- **Farben nach Baugruppe:** Sie kommen aus fett gesetzten Titeln im Schaltplan. Ein Bauteil gehört zum Titel links über ihm. Ohne Titel wird nach Bauteilart gefärbt.
-- **Lagerorte:** Beim ersten Mal die InvenTree-Baugruppe angeben, zum Beispiel `--baugruppe B0188`. Sie wird je Platine gemerkt. Die Orte sind der Stand beim Erzeugen. Die Abfrage nutzt ein eigenes lokales Hilfsskript, das nicht in diesem Repo liegt. Ohne das Skript entsteht die Seite ohne Lagerorte.
-- **KiCad an einem anderen Ort:** Pfad zur `python.exe` von KiCad in der Umgebungsvariable `KICAD_PYTHON` angeben.
-- **Aussehen ändern:** Alles steckt in `vorlage.html`.
+In the PCB editor: **Tools → External Plugins → Platinen-BOM settings**. They are stored in `~/.config/platinen-bom/config.json`.
+
+### Storage places from InvenTree
+
+Off by default. Tick the box, enter the server address and an API token and test the connection. A user with read access is enough, the plugin never writes to InvenTree. The token stays in the settings file and is never put into a page; storage places and part names are, so think of that before passing a page on.
+
+Parts are matched in this order:
+
+1. The BOM of an InvenTree assembly, if you enter its IPN for the board.
+2. A footprint field named `IPN`, `InvenTree`, `MPN` or `Part Number`.
+3. Value and package. Such guesses are marked in the list.
+
+The places are as of the moment the page was made. Two settings exist only in the file: `token_file` reads the token from another file, `location_prefix` hides the leading part of location paths.
+
+## Good to know
+
+- **Blocks** come from the schematic: a bold text is a title, and parts belong to the title above and to the left of them. On sub-sheets without titles the sheet name is used. Without either, colors show the kind of part.
+- Parts marked **do not populate** or **exclude from BOM** are left out.
+- Fill the copper areas (<kbd>B</kbd>) before saving, otherwise they are missing on the page.
+- Boards saved by KiCad 5 or older have to be opened and saved with a current KiCad first.
+- Not shown: images, tables, dimensions and barcodes on the silkscreen.
+
+## Development
+
+```
+python -m unittest discover tests     # tests
+python tools/install_dev.py           # copy this checkout into KiCad
+python tools/build_package.py         # build the package, see PUBLISHING.md
+```
+
+The look of the page is all in `platinen_bom/page.html`, including the translations.
+
+The idea of a clickable BOM comes from [Interactive HTML BOM](https://github.com/openscopeproject/InteractiveHtmlBom). Platinen-BOM shares no code with it.
+
+[MIT license](LICENSE)

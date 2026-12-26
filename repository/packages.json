@@ -1,0 +1,43 @@
+{
+  "packages": [
+    {
+      "$schema": "https://go.kicad.org/pcm/schemas/v1",
+      "name": "Platinen-BOM",
+      "description": "Interactive page for picking, placing and continuity-testing the parts of a board by hand",
+      "description_full": "Turns the open board into a single HTML page that guides you through hand assembly. It works offline and can be used entirely from the keyboard.\n\nParts list: all parts by kind and value, to tick off while picking.\nAssemble: part by part, equal values in a row, with zoom and a map of the board. Colors show the functional block from the schematic.\nNets: highlight nets, keep several visible and give them colors.\nTest: a guided continuity test that shows where to put the probes, step by step, and records what did not beep.\n\nThe page is available in English and German. Optionally the parts list shows storage places from your own InvenTree server; this is off by default. The board file is only read, never changed.",
+      "identifier": "com.github.id3vi5er.platinen-bom",
+      "type": "plugin",
+      "author": {
+        "name": "id3vi5er",
+        "contact": {
+          "web": "https://github.com/id3vi5er"
+        }
+      },
+      "license": "MIT",
+      "resources": {
+        "homepage": "https://github.com/id3vi5er/platinen-bom",
+        "issues": "https://github.com/id3vi5er/platinen-bom/issues"
+      },
+      "tags": [
+        "bom",
+        "assembly",
+        "soldering",
+        "continuity-test",
+        "html"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "status": "stable",
+          "kicad_version": "8.0",
+          "kicad_version_max": "10",
+          "runtime": "swig",
+          "download_url": "https://github.com/id3vi5er/platinen-bom/releases/download/v1.0.0/platinen-bom-1.0.0-pcm.zip",
+          "download_sha256": "018e0eafe772fdd7bc9803aafb8e46717cc4d3301554718a1158ab6e6a65f5e8",
+          "download_size": 43754,
+          "install_size": 104264
+        }
+      ]
+    }
+  ]
+}
