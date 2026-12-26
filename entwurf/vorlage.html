@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout-Vorschläge Bestückung und Durchgangstest</title>
+<style>
+:root{--bg:#d9e0e1;--pan:#f3f6f5;--ink:#15211f;--mut:#55656a;--lin:#b7c3c5;--gelb:#ffd23f;--ok:#1f7a4d;--oktint:#cfe8da;--rot:#d2322a;--rottint:#f6d5d2;--F:#17433a;--B:#1d3a63;color-scheme:light}
+[data-dark]{--bg:#0f1517;--pan:#1a2225;--ink:#e6eceb;--mut:#96a6aa;--lin:#33414a;--ok:#63cf98;--oktint:#1d3d2f;--rot:#ff7a70;--rottint:#4a2320;--F:#1f5a4d;--B:#2a5290;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.35 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--lin);border-radius:4px;padding:5px 10px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gelb);outline-offset:1px}
+kbd{font:inherit;font-size:12px;border:1px solid currentColor;border-radius:3px;padding:0 5px;opacity:.75;white-space:nowrap}
+#wahl{display:flex;gap:8px;align-items:center;padding:6px 14px;background:var(--ink);color:var(--pan);font-size:14px;flex-wrap:wrap}
+#wahl button{border-color:transparent}#wahl [aria-pressed=true]{background:var(--gelb);color:#15211f}
+#wahl span{opacity:.75;margin-left:auto}
+header{display:flex;gap:18px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+header b{font-size:17px;font-weight:600}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;background:var(--pan)}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--pan)}
+.fort{flex:1;min-width:140px;display:flex;align-items:center;gap:10px;color:var(--mut);white-space:nowrap}
+.bar{flex:1;height:8px;background:var(--lin);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.seite{color:#fff;border:0;padding:6px 14px;font-size:16px}.seite.F{background:var(--F)}.seite.B{background:var(--B)}
+main{flex:1;min-height:0;display:grid;gap:10px;padding:0 14px 8px}
+.p{background:var(--pan);border-radius:6px;overflow:hidden;position:relative;min-width:0;min-height:0}
+#liste{grid-area:liste;overflow:auto;padding:4px 0}#buehne{grid-area:buehne}#karteF{grid-area:karteF}#karteB{grid-area:karteB}#info{grid-area:info;padding:16px 20px;overflow:auto}
+.cv{border:4px solid var(--lin)}.cv.F{border-color:var(--F)}.cv.B{border-color:var(--B)}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.cv label{position:absolute;left:0;top:0;padding:3px 12px 4px;color:#fff;border-radius:0 0 6px 0;font-size:15px;z-index:1}
+.cv.F label{background:var(--F)}.cv.B label{background:var(--B)}
+.aus{border-color:var(--lin)!important}
+[data-l="1"] main{grid-template:"liste buehne karteF" 46% "liste buehne info" 1fr/300px 1fr 34%}
+[data-l="2"] main{grid-template:"buehne buehne" 1fr "info karteF" 41%/1fr 40%}
+[data-l="3"] main{grid-template:"karteF karteF karteB karteB" 52% "liste buehne buehne info" 1fr/300px 1fr 1fr 32%}
+[data-l="1"] #karteB,[data-l="2"] #karteB,[data-l="2"] #liste{display:none}
+h3{margin:10px 14px 4px;font-size:13px;font-weight:400;color:var(--mut)}
+.gr{padding:6px 14px;border-top:1px solid var(--lin)}.gr.on{background:color-mix(in srgb,var(--gelb) 22%,transparent)}
+.gr>div:first-child{display:flex;gap:8px;align-items:baseline}.gr small{color:var(--mut);margin-left:auto;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ch button{padding:1px 7px;font-size:14px}
+.ch .ok{background:var(--oktint);border-color:var(--ok);text-decoration:line-through}.ch .on,.nz.on{background:var(--gelb)!important;color:#15211f;border-color:#15211f}
+.nz{display:flex;width:100%;gap:10px;align-items:center;border:0;border-top:1px solid var(--lin);border-radius:0;padding:6px 14px;text-align:left}
+.nz i{width:15px;height:15px;border:2px solid var(--mut);border-radius:50%;flex:none}.nz span{margin-left:auto;font-size:13px}
+.nz.gut span{color:var(--ok)}.nz.schlecht span{color:var(--rot)}.nz.on span{color:#15211f}
+.ref{font-size:clamp(44px,5.4vw,84px);line-height:1;font-weight:600}.val{font-size:clamp(22px,2.2vw,34px);margin-top:4px}.fp{color:var(--mut);margin:4px 0 12px;overflow-wrap:anywhere}
+.pr{display:flex;align-items:center;gap:14px;margin:6px 0;font-size:clamp(20px,2.1vw,32px);line-height:1.1}.pr em{font-style:normal;font-size:.55em;color:var(--mut);display:block}
+.pr i{font-style:normal;width:1.5em;height:1.5em;border-radius:50%;color:#fff;display:grid;place-items:center;flex:none;font-size:.85em}.pa{background:#e5382e}.pb{background:#0b0f10;box-shadow:0 0 0 2px #fff}
+.tun{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tun button{padding:9px 16px;font-size:16px}.tun .h{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0 16px;font-size:14px;margin-top:10px}.pins div{border-top:1px solid var(--lin);padding:3px 0;display:flex;gap:10px}.pins div::first-line{font-weight:600}.pins span{color:var(--mut);margin-left:auto}.pins div{max-width:210px}
+.nn{color:var(--mut);margin-top:12px}.nn b{color:var(--ink);font-weight:600}.feh{color:var(--rot);margin-top:10px}
+[data-l="2"] #info{display:grid;grid-template-columns:1.15fr 1fr;gap:0 28px;align-content:start}[data-l="2"] .ref{font-size:clamp(52px,7vw,112px)}
+footer{display:flex;gap:6px 18px;flex-wrap:wrap;padding:0 14px 10px;color:var(--mut);font-size:14px}
+@media(max-width:820px){body{height:auto;overflow:auto}#wahl span{display:none}[data-l] main{grid-template:"karteF" 34vh "buehne" 38vh "info" auto "liste" auto/1fr}[data-l="3"] main{grid-template:"karteF" 28vh "karteB" 28vh "buehne" 34vh "info" auto "liste" auto/1fr}[data-l="2"] #info{display:block}}
+</style></head>
+<body data-l="1">
+<nav id="wahl" aria-label="Layout-Vorschlag"></nav>
+<header><b id="titel"></b><div class="seg" id="modi"></div><div class="fort"><span id="ft"></span><div class="bar"><i id="fb"></i></div></div><button class="seite" id="seite"></button></header>
+<main><section class="p" id="liste" aria-label="Liste"></section>
+<section class="p cv" id="buehne"><label></label><canvas></canvas></section>
+<section class="p cv" id="karteF"><label></label><canvas></canvas></section>
+<section class="p cv" id="karteB"><label></label><canvas></canvas></section>
+<section class="p" id="info" aria-live="polite"></section></main>
+<footer id="tasten"></footer>
+<script>const D=/*DATA*/0,PINS=/*PINS*/0;</script>
+<script>
+const $=q=>document.querySelector(q),body=document.body,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LAY=[['Werkbank','Liste, Zoom, Karte und Details zugleich'],['Fokus','Zoom groß, Schrift aus Abstand lesbar'],['Beide Seiten','Ober- und Unterseite immer sichtbar']];
+const MOD={b:'Bestücken',n:'Netze',t:'Testen'},FARB=['#ff8a5b','#7ce0ff','#f48fe0','#b9f261','#c7a6ff','#6ff0c0','#ffb0a0','#9db8ff'];
+const kurz=n=>n.replace(/^\//,''),SN={F:'Oberseite',B:'Unterseite'};
+// ---- Daten aufbereiten
+const nets={};
+D.footprints.forEach((f,fi)=>f.pads.forEach(p=>{const q=(PINS[f.ref]||[]).find(a=>Math.hypot(a[2]-p.pos[0],a[3]-p.pos[1])<.02);p.nr=q?q[0]:'?';p.fp=f;if(p.net)(nets[p.net]??=[]).push(p)}));
+const netL=Object.keys(nets).filter(n=>nets[n].length>1).sort((a,b)=>nets[b].length-nets[a].length||a.localeCompare(b));
+const smd=f=>f.pads.every(p=>p.type!='th'),teile=[],gruppen=[];
+for(const [t,s,w]of[['Oben, SMD','F',true],['Unten, SMD','B',true],['Oben, bedrahtet','F',false],['Unten, bedrahtet','B',false]])
+ for(const g of D.bom[s]){const r=g.filter(x=>smd(D.footprints[x[1]])==w);if(!r.length)continue;const G={t,s,val:D.bom.fields[r[0][1]][0],fp:D.bom.fields[r[0][1]][1],von:teile.length,n:r.length};gruppen.push(G);r.forEach(x=>teile.push({ref:x[0],f:D.footprints[x[1]],g:G}))}
+const steps=[];
+// kurze Kette je Netz: jeden Startpunkt probieren, Seitenwechsel meiden
+const weg=(a,b)=>Math.hypot(a.pos[0]-b.pos[0],a.pos[1]-b.pos[1])+(a.layers.some(l=>b.layers.includes(l))?0:500);
+for(const n of netL){let best,bl=1e9;for(const st of nets[n]){const r=nets[n].filter(p=>p!=st),k=[st];let l=0;while(r.length){const a=k.at(-1);let bi=0;r.forEach((b,i)=>{if(weg(a,b)<weg(a,r[bi]))bi=i});l+=weg(a,r[bi]);k.push(r.splice(bi,1)[0])}if(l<bl){bl=l;best=k}}
+ for(let i=1;i<best.length;i++){const a=best[i-1],b=best[i],s=['F','B'].find(l=>a.layers.includes(l)&&b.layers.includes(l));steps.push({n,a,b,s:s||a.layers[0],zwei:!s})}}
+const sVon={};steps.forEach((s,i)=>sVon[s.n]??=i);
+// ---- Zustand
+const S={l:1,m:'b',i:{b:0,n:0,t:0},side:'F',z:1,done:new Set,vis:new Map,erg:{}};
+const cur=()=>S.m=='b'?teile[S.i.b]:S.m=='n'?netL[S.i.n]:steps[S.i.t];
+// ---- Zeichnen
+const bb=D.edges_bbox,umriss=(()=>{const p=new Path2D;let r=D.edges.filter(e=>e.type=='segment').map(e=>[e.start,e.end]);const eq=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<.02;
+ while(r.length){let [s,e]=r.shift();p.moveTo(...s);p.lineTo(...e);for(;;){const i=r.findIndex(x=>eq(x[0],e)||eq(x[1],e));if(i<0)break;const x=r.splice(i,1)[0];e=eq(x[0],e)?x[1]:x[0];p.lineTo(...e)}p.closePath()}
+ for(const c of D.edges)if(c.type=='circle'){p.moveTo(c.start[0]+c.radius,c.start[1]);p.arc(...c.start,c.radius,0,7)}return p})();
+const poly=o=>{if(!o.p2){const p=new Path2D;for(const q of o.polygons){q.forEach((v,i)=>i?p.lineTo(...v):p.moveTo(...v));p.closePath()}o.p2=p}return o.p2};
+const padP=p=>{if(!p.p2){const q=new Path2D,[w,h]=p.size,r=p.shape=='rect'?0:p.shape=='roundrect'?p.radius:Math.min(w,h)/2;q.roundRect(-w/2,-h/2,w,h,r);p.p2=q}return p.p2};
+const FA={F:{b:'#17433a',z:'#1f5649',t:'#33796a'},B:{b:'#1d3a63',z:'#27497a',t:'#4474ad'}};
+function pad(c,p,col){c.save();c.translate(...p.pos);c.rotate(-p.angle*Math.PI/180);if(p.offset)c.translate(...p.offset);c.fillStyle=col;c.fill(padP(p));c.restore();if(p.type=='th'){c.fillStyle='#0b0f10';c.beginPath();c.ellipse(...p.pos,p.drillsize[0]/2,p.drillsize[1]/2,-p.angle*Math.PI/180,0,7);c.fill()}}
+function bahn(c,t,col){c.strokeStyle=col;c.lineWidth=t.width;c.beginPath();c.moveTo(...t.start);c.lineTo(t.end[0]+(t.start[0]==t.end[0]&&t.start[1]==t.end[1]?.001:0),t.end[1]);c.stroke();if(t.start[0]==t.end[0]&&t.start[1]==t.end[1]){c.fillStyle='#0b0f10';c.beginPath();c.arc(...t.start,t.width*.2,0,7);c.fill()}}
+function netz(c,n,side,col,za=.4){c.globalAlpha=za;for(const z of D.zones[side])if(z.net==n){c.fillStyle=col;c.fill(poly(z),'evenodd')}c.globalAlpha=1;for(const t of D.tracks[side])if(t.net==n)bahn(c,t,col);for(const p of nets[n]||[])if(p.layers.includes(side))pad(c,p,col)}
+function male(sec,side,v,karte){
+ const cv=sec.querySelector('canvas'),W=sec.clientWidth,H=sec.clientHeight,r=devicePixelRatio||1;if(!W||!H)return;
+ if(cv.width!=W*r|0||cv.height!=H*r|0){cv.width=W*r;cv.height=H*r}
+ const c=cv.getContext('2d'),m=side=='B'?-1:1;let {x,y,s}=v||{};
+ if(karte){const ob=26;s=Math.min((W-24)/(bb.maxx-bb.minx),(H-ob-14)/(bb.maxy-bb.miny));x=(bb.minx+bb.maxx)/2;y=(bb.miny+bb.maxy)/2-ob/2/s+3/s}
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+ c.setTransform(r*s*m,0,0,r*s,r*(W/2-x*s*m),r*(H/2-y*s));c.lineCap=c.lineJoin='round';
+ const X=q=>[W/2+(q[0]-x)*s*m,H/2+(q[1]-y)*s],fa=FA[side],k=cur(),hn=S.m=='n'?k:S.m=='t'?k.n:null;
+ c.fillStyle=fa.b;c.fill(umriss,'evenodd');c.save();c.clip(umriss,'evenodd');
+ for(const z of D.zones[side]){c.fillStyle=fa.z;c.fill(poly(z),'evenodd')}
+ for(const t of D.tracks[side])bahn(c,t,fa.t);
+ for(const f of D.footprints){const T=S.done.has(f.ref);for(const p of f.pads)if(p.layers.includes(side))pad(c,p,T?'#62b98a':'#cfc8b4')}
+ c.globalAlpha=.8;for(const d of D.drawings.silkscreen[side]){c.strokeStyle=c.fillStyle='#e9f0ec';c.lineWidth=d.thickness||d.width||.12;
+  if(d.svgpath){d.p2??=new Path2D(d.svgpath);d.thickness?c.stroke(d.p2):c.fill(d.p2,d.fillrule)}
+  else if(d.type=='segment'){c.beginPath();c.moveTo(...d.start);c.lineTo(...d.end);c.stroke()}
+  else if(d.type=='circle'){c.beginPath();c.arc(...d.start,d.radius,0,7);c.stroke()}
+  else if(d.polygons){c.save();c.translate(...d.pos);c.rotate(-d.angle*Math.PI/180);d.filled===false?c.stroke(poly(d)):c.fill(poly(d));c.restore()}}
+ c.globalAlpha=1;
+ if(hn){c.fillStyle=side=='F'?'rgba(8,26,22,.55)':'rgba(8,18,36,.55)';c.fill(umriss,'evenodd')}
+ for(const [n,col]of S.vis)if(n!=hn)netz(c,n,side,col);
+ if(hn)netz(c,hn,side,'#ffd23f');
+ c.restore();
+ c.strokeStyle='#000';c.lineWidth=1/s;c.stroke(umriss);
+ let punkte=[];
+ if(S.m=='b'){const f=k.f,b=f.bbox;punkte=[b.pos];
+  const hier=f.layer==side;if(hier||!smd(f)){for(const p of f.pads)if(p.layers.includes(side))pad(c,p,'#ffd23f')}
+  if(hier){c.save();c.translate(...b.pos);c.rotate(-b.angle*Math.PI/180);c.translate(...b.relpos);c.fillStyle='rgba(255,210,63,.22)';c.fillRect(0,0,...b.size);c.strokeStyle='#ffd23f';c.lineWidth=(karte?2.5:4)/s;c.strokeRect(0,0,...b.size);c.restore()}
+ }else if(S.m=='t')punkte=[k.a.pos,k.b.pos];
+ c.setTransform(r,0,0,r,0,0);
+ if(karte&&S.m!='n'){const q=punkte.map(X),mx=q.reduce((a,p)=>a+p[0],0)/q.length,my=q.reduce((a,p)=>a+p[1],0)/q.length,akt=side==S.side;
+  c.strokeStyle=akt?'rgba(255,210,63,.9)':'rgba(255,210,63,.45)';c.lineWidth=1.5;c.setLineDash(akt?[]:[5,5]);const g=S.m=='b'?16:10;
+  c.beginPath();c.moveTo(0,my);c.lineTo(mx-g,my);c.moveTo(mx+g,my);c.lineTo(W,my);c.moveTo(mx,0);c.lineTo(mx,my-g);c.moveTo(mx,my+g);c.lineTo(mx,H);c.stroke();c.setLineDash([]);
+  if(akt){const bs=$('#buehne'),hw=bs.clientWidth/V.s/2*s,hh=bs.clientHeight/V.s/2*s,[vx,vy]=X([V.x,V.y]);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(vx-hw,vy-hh,hw*2,hh*2)}}
+ if(S.m=='t'){const R=karte?9:Math.max(17,s*.9),q=punkte.map(X);
+  q.forEach((p,i)=>{const pd=i?k.b:k.a;if(!pd.layers.includes(side)&&karte)return;const nah=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])<R*2.6,o=karte?0:R+15,dx=karte?0:nah?(i?1:-1)*o:0,dy=karte?0:nah?0:-o;
+   if(!karte){c.lineWidth=7;c.strokeStyle='#fff';c.beginPath();c.arc(...p,R,0,7);c.stroke();c.lineWidth=4;c.strokeStyle=i?'#0b0f10':'#e5382e';c.beginPath();c.arc(...p,R,0,7);c.stroke()}
+   c.fillStyle=i?'#0b0f10':'#e5382e';c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(p[0]+dx,p[1]+dy,karte?9:14,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font=`600 ${karte?12:17}px Bahnschrift,"Segoe UI",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(i?'B':'A',p[0]+dx,p[1]+dy+1)})}
+}
+// ---- Ansicht (sanfter Zoom)
+let V={x:0,y:0,s:8},Z=null,raf=0;
+function ziel(){const b=$('#buehne'),W=b.clientWidth,H=b.clientHeight,k=cur();let x0,x1,y0,y1,mn=30;
+ if(S.m=='b'){const q=k.f.bbox,d=Math.hypot(...q.size)/2;[x0,x1,y0,y1]=[q.pos[0]-d,q.pos[0]+d,q.pos[1]-d,q.pos[1]+d];const P=k.f.pads.map(p=>p.pos);const mx=(Math.min(...P.map(p=>p[0]))+Math.max(...P.map(p=>p[0])))/2,my=(Math.min(...P.map(p=>p[1]))+Math.max(...P.map(p=>p[1])))/2;x0+=mx-q.pos[0];x1+=mx-q.pos[0];y0+=my-q.pos[1];y1+=my-q.pos[1]}
+ else{const P=(S.m=='n'?nets[k]:[k.a,k.b]).map(p=>p.pos);x0=Math.min(...P.map(p=>p[0]));x1=Math.max(...P.map(p=>p[0]));y0=Math.min(...P.map(p=>p[1]));y1=Math.max(...P.map(p=>p[1]));if(S.m=='n')mn=45}
+ const s=Math.min(W/Math.max(mn,(x1-x0)*1.35+6),H/Math.max(mn*.72,(y1-y0)*1.35+8))*S.z;
+ const halt=(c,lo,hi,h)=>hi-lo+6<2*h?(lo+hi)/2:Math.max(lo-3+h,Math.min(hi+3-h,c));return{x:halt((x0+x1)/2,bb.minx,bb.maxx,W/2/s),y:halt((y0+y1)/2,bb.miny,bb.maxy,H/2/s),s}}
+function alles(){male($('#buehne'),S.side,V);if(S.l==3){male($('#karteF'),'F',null,1);male($('#karteB'),'B',null,1)}else male($('#karteF'),S.side,null,1)}
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
+function fahre(sofort){cancelAnimationFrame(raf);Z=ziel();if(sofort||ruhig.matches||document.hidden){V=Z;return alles()}
+ const a={...V},t0=performance.now();(function f(t){const u=Math.min(1,Math.max(0,(t-t0)/240)),e=1-(1-u)**3;V={x:a.x+(Z.x-a.x)*e,y:a.y+(Z.y-a.y)*e,s:a.s+(Z.s-a.s)*e};alles();if(u<1)raf=requestAnimationFrame(f)})(t0)}
+// ---- Oberfläche
+function liste(){let h='';
+ if(S.m=='b'){let t='';for(const g of gruppen){if(g.t!=t)h+=`<h3>${t=g.t}</h3>`;const on=teile[S.i.b].g==g;h+=`<div class="gr${on?' on':''}"><div>${esc(g.val)}<small>${esc(g.fp)}</small></div><div class="ch">`;for(let i=g.von;i<g.von+g.n;i++)h+=`<button data-i="${i}" class="${i==S.i.b?'on':S.done.has(teile[i].ref)?'ok':''}">${esc(teile[i].ref)}</button>`;h+='</div></div>'}}
+ else if(S.m=='n')netL.forEach((n,i)=>{const c=S.vis.get(n);h+=`<button class="nz${i==S.i.n?' on':''}" data-i="${i}"><i style="${c?`background:${c};border-color:${c}`:''}"></i>${esc(kurz(n))}<span>${nets[n].length} Pads</span></button>`});
+ else netL.forEach(n=>{const r=steps.map((s,i)=>s.n==n?S.erg[i]:0).filter(x=>x!==0),ok=r.filter(x=>x=='ok').length,x=r.filter(x=>x=='x').length;h+=`<button class="nz${steps[S.i.t].n==n?' on':''}${x?' schlecht':ok==r.length?' gut':''}" data-i="${sVon[n]}">${esc(kurz(n))}<span>${x?x+' Fehler':ok==r.length?'in Ordnung':ok+' von '+r.length}</span></button>`});
+ $('#liste').innerHTML=h;$('#liste .on')?.scrollIntoView({block:'nearest'})}
+const ort=p=>p.type=='th'?'von beiden Seiten erreichbar':p.layers[0]=='F'?'oben':'unten';
+function info(){const k=cur();let h='';
+ if(S.m=='b'){const g=k.g,nx=teile[S.i.b+1];h=`<div><div class="ref">${esc(k.ref)}</div><div class="val">${esc(g.val)}</div><div class="fp">${esc(g.fp)}</div><div class="tun"><button class="h" data-a="tu">${S.done.has(k.ref)?'Wieder offen':'Bestückt'} <kbd>Leertaste</kbd></button></div></div><div><div class="nn">${g.n>1?`<b>${S.i.b-g.von+1} von ${g.n}</b> mit diesem Wert`:'Nur einmal vorhanden'}</div><div class="nn">Danach: ${nx?`<b>${esc(nx.ref)}</b> ${esc(nx.g.val)}${nx.g.s!=g.s?', Platine wenden':''}`:'fertig'}</div><div class="pins">${k.f.pads.map(p=>`<div>${esc(p.nr)}<span>${esc(p.net?.startsWith('unconn')?'frei':kurz(p.net||''))}</span></div>`).join('')}</div></div>`}
+ else if(S.m=='n')h=`<div><div class="ref" style="font-size:clamp(36px,4vw,64px);overflow-wrap:anywhere">${esc(kurz(k))}</div><div class="val">${nets[k].length} Pads</div><div class="tun"><button class="h" data-a="tu">${S.vis.has(k)?'Ausblenden':'Eingeblendet lassen'} <kbd>Leertaste</kbd></button><button data-a="leer">Alle ausblenden <kbd>A</kbd></button></div></div><div class="pins">${nets[k].map(p=>`<div>${esc(p.fp.ref)}<span>Pin ${esc(p.nr)}</span></div>`).join('')}</div>`;
+ else{const v=sVon[k.n],n=nets[k.n].length-1,e=S.erg[S.i.t],f=Object.entries(S.erg).filter(x=>x[1]=='x').map(x=>steps[x[0]]);
+  const P=(p,c,l)=>`<div class="pr"><i class="${c}">${l}</i><div>${esc(p.fp.ref)} Pin ${esc(p.nr)}<em>${ort(p)}</em></div></div>`;
+  h=`<div><div class="val" style="margin:0 0 6px"><b>${esc(kurz(k.n))}</b> <span style="color:var(--mut)">${S.i.t-v+1} von ${n}</span></div>${P(k.a,'pa','A')}${P(k.b,'pb','B')}${k.zwei?'<div class="feh">Punkte liegen auf verschiedenen Seiten</div>':''}<div class="tun"><button class="h" data-a="tu">Piept <kbd>Leertaste</kbd></button><button data-a="x">Piept nicht <kbd>X</kbd></button></div></div><div><div class="nn">${e?`Ergebnis: <b>${e=='ok'?'piept':'piept nicht'}</b>`:'Noch nicht gemessen'}</div>${f.length?`<div class="feh">Ohne Durchgang:<br>${f.map(s=>`${esc(kurz(s.n))}: ${esc(s.a.fp.ref)} Pin ${esc(s.a.nr)} → ${esc(s.b.fp.ref)} Pin ${esc(s.b.nr)}`).join('<br>')}</div>`:''}</div>`}
+ $('#info').innerHTML=h}
+function kopf(){body.dataset.l=S.l;
+ $('#wahl').innerHTML='Vorschlag:'+LAY.map((l,i)=>`<button data-l="${i+1}" aria-pressed="${S.l==i+1}">${i+1} ${l[0]}</button>`).join('')+`<span>${LAY[S.l-1][1]}</span>`;
+ $('#titel').textContent=(D.metadata.title||'Platine');
+ $('#modi').innerHTML=Object.entries(MOD).map(([k,v])=>`<button data-m="${k}" aria-pressed="${S.m==k}">${v} <kbd>${k.toUpperCase()}</kbd></button>`).join('');
+ const [a,g,t]=S.m=='b'?[S.done.size,teile.length,'bestückt']:S.m=='n'?[S.vis.size,netL.length,'Netze eingeblendet']:[Object.keys(S.erg).length,steps.length,'gemessen'];
+ $('#ft').textContent=`${a} von ${g} ${t}`;$('#fb').style.width=100*a/g+'%';
+ const b=$('#seite');b.className='seite '+S.side;b.innerHTML=SN[S.side]+' <kbd>F</kbd>';
+ const L=(q,s,t,aus)=>{const e=$(q);e.className='p cv '+s+(aus?' aus':'');e.querySelector('label').textContent=t};
+ L('#buehne',S.side,SN[S.side]);L('#karteF',S.l==3?'F':S.side,S.l==3?'Oberseite':'Karte: '+SN[S.side],S.l==3&&S.side!='F');L('#karteB','B','Unterseite, gewendet',S.side!='B');
+ const K=[['←  →',S.m=='b'?'Bauteil zurück / weiter':S.m=='n'?'Netz zurück / weiter':'Messung zurück / weiter'],S.m!='n'&&['↑  ↓',S.m=='b'?'andere Bauteilsorte':'anderes Netz'],['Leertaste',S.m=='b'?'bestückt':S.m=='n'?'ein- / ausblenden':'piept, weiter'],S.m=='t'&&['X','piept nicht, weiter'],['F','Seite wechseln'],['+  −','Zoom'],['1  2  3','Vorschlag'],['D','hell / dunkel']];
+ $('#tasten').innerHTML=K.filter(Boolean).map(k=>`<span><kbd>${k[0]}</kbd> ${k[1]}</span>`).join('')}
+function neu(sofort){kopf();liste();info();fahre(sofort)}
+function seiteAuto(){const k=cur(),s=S.m=='b'?k.g.s:S.m=='t'?(k.a.layers.includes(S.side)&&k.b.layers.includes(S.side)?S.side:k.s):nets[k].some(p=>p.layers.includes(S.side))?S.side:nets[k][0].layers[0];const w=s!=S.side;S.side=s;return w}
+function geh(i){const n=S.m=='b'?teile.length:S.m=='n'?netL.length:steps.length;S.i[S.m]=Math.max(0,Math.min(n-1,i));neu(seiteAuto())}
+function sprung(d){if(S.m=='n')return geh(S.i.n+d);if(S.m=='b'){const g=gruppen[Math.max(0,Math.min(gruppen.length-1,gruppen.indexOf(cur().g)+d))];return geh(g.von)}geh(sVon[netL[Math.max(0,Math.min(netL.length-1,netL.indexOf(cur().n)+d))]])}
+function tu(x){const k=cur();if(S.m=='b'){if(S.done.delete(k.ref))return neu();S.done.add(k.ref);geh(S.i.b+1)}else if(S.m=='n'){if(!S.vis.delete(k)){const u=[...S.vis.values()];S.vis.set(k,FARB.find(f=>!u.includes(f))||FARB[S.vis.size%8])}neu()}else{S.erg[S.i.t]=x?'x':'ok';geh(S.i.t+1)}}
+function modus(m){S.m=m;neu(seiteAuto())}
+function layout(l){S.l=l;kopf();neu(true)}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length==1?e.key.toLowerCase():e.key,A={ArrowRight:()=>geh(S.i[S.m]+1),ArrowLeft:()=>geh(S.i[S.m]-1),ArrowDown:()=>sprung(1),ArrowUp:()=>sprung(-1),' ':()=>tu(),x:()=>S.m=='t'&&tu(1),a:()=>{if(S.m=='n'){S.vis.clear();neu()}},b:()=>modus('b'),n:()=>modus('n'),t:()=>modus('t'),f:()=>{S.side=S.side=='F'?'B':'F';neu(true)},'+':()=>{S.z=Math.min(4,S.z*1.25);fahre()},'-':()=>{S.z=Math.max(.4,S.z/1.25);fahre()},d:()=>{body.parentNode.toggleAttribute('data-dark')},1:()=>layout(1),2:()=>layout(2),3:()=>layout(3)}[k];if(A){e.preventDefault();A()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();const d=b.dataset;if(d.l)layout(+d.l);else if(d.m)modus(d.m);else if(d.i)geh(+d.i);else if(d.a=='tu')tu();else if(d.a=='x')tu(1);else if(d.a=='leer'){S.vis.clear();neu()}else if(b.id=='seite'){S.side=S.side=='F'?'B':'F';neu(true)}});
+new ResizeObserver(()=>fahre(true)).observe($('#buehne'));
+const h=location.hash.slice(1);if(/^[123]$/.test(h))S.l=+h;neu(true);
+</script></body></html>
