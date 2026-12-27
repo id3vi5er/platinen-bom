@@ -34,6 +34,7 @@ h3{margin:10px 14px 4px;font-size:13px;font-weight:400;color:var(--mut)}
 .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.ch button{padding:3px 10px;font-size:16px;background:var(--c);border-color:color-mix(in srgb,var(--c) 70%,#000);color:#15211f}
 .ch .ok{background:none;color:var(--mut);border:2px solid var(--c);padding:2px 9px;text-decoration:line-through}.ch .on{outline:3px solid var(--gelb);box-shadow:0 0 0 5px #15211f;margin:2px 4px;font-weight:600}.nz.on{background:var(--gelb)!important;color:#15211f;border-color:#15211f}
 .leg{padding:8px 12px 10px;border-bottom:1px solid var(--lin);max-height:34%;overflow:auto;flex:none}.leg p{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.via{flex:none;margin:0;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--lin);font-size:14px}
 .leg div{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}.leg div button{border:0;padding:1px 0;font-size:13px;display:flex;gap:6px;align-items:center;text-align:left;min-width:0}.leg div button::before{content:"";width:13px;height:13px;border-radius:3px;background:var(--c);flex:none}.leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.leg .on span{font-weight:600;text-decoration:underline;text-decoration-color:var(--gelb);text-decoration-thickness:3px;text-underline-offset:3px}
 .nz{display:flex;width:100%;gap:10px;align-items:center;border:0;border-top:1px solid var(--lin);border-radius:0;padding:6px 14px;text-align:left}
 .nz i{width:15px;height:15px;border:2px solid var(--mut);border-radius:50%;flex:none}.nz span{margin-left:auto;font-size:13px}
@@ -56,12 +57,12 @@ h3{margin:10px 14px 4px;font-size:13px;font-weight:400;color:var(--mut)}
 #stl .weg .hk{background:var(--ok);border-color:var(--ok);color:var(--pan)}#stl .weg .an,#stl .weg .we{color:var(--mut);font-weight:400;text-decoration:line-through}
 @media(max-width:820px){#stl{overflow:visible}#stl .fu{display:none}#stl td,#stl th{padding:7px 8px}}
 @media print{body{height:auto;overflow:visible;background:#fff}header,footer{display:none}#stl{overflow:visible}#stl tr{break-inside:avoid}}
-footer{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:0 14px 10px;color:var(--mut);font-size:14px}
-footer div{margin-left:auto;display:flex;gap:6px}footer button{padding:2px 9px;color:var(--ink);background:var(--pan)}
+footer{display:flex;gap:6px 11px;flex-wrap:wrap;align-items:center;padding:0 14px 10px;color:var(--mut);font-size:14px}
+footer div{margin-left:auto;display:flex;gap:6px}footer button{padding:2px 7px;white-space:nowrap;color:var(--ink);background:var(--pan)}
 @media(max-width:820px){body{height:auto;overflow:auto}[data-l] main{grid-template:"karteF" 34vh "buehne" 38vh "info" 62vh "liste" 70vh/1fr}[data-l="3"] main{grid-template:"karteF" 28vh "karteB" 28vh "buehne" 34vh "info" 62vh "liste" 70vh/1fr}}
 </style></head>
 <body data-l="1">
-<header><b id="titel"></b><div class="seg" id="modi"></div><div class="fort"><span id="ft"></span><div class="bar"><i id="fb"></i></div><button id="reset"></button></div><div class="seg" id="wahl"></div><button class="seite" id="seite"></button><button id="spr"></button></header>
+<header><b id="titel"></b><div class="seg" id="modi"></div><div class="fort"><span id="ft"></span><div class="bar"><i id="fb"></i></div><button id="reset"></button></div><div class="seg" id="wahl"></div><button class="seite" id="seite"></button></header>
 <main><section class="p" id="liste"></section>
 <section class="p cv" id="buehne"><label></label><canvas></canvas></section>
 <section class="p cv" id="karteF"><label></label><canvas></canvas></section>
@@ -81,7 +82,7 @@ en:{top:'Top side',bottom:'Bottom side',map:'Map: {0}',flipped:'Bottom side, fli
  color:'Color: {0}',byBlock:'block',byKind:'kind of part',pads:'{0} pads',errors:'{0} failed',good:'OK',nOf:'{0} of {1}',
  reachBoth:'reachable from both sides',reachTop:'top',reachBot:'bottom',nc:'not connected',
  sameVal:'<b>{0} of {1}</b> with this value',single:'Only one of these',next:'Next: ',flip:', flip the board',done:'done',
- undo:'Not placed yet',placed:'Placed',space:'Space',noNet:'No net selected',noSteps:'No nets to measure',noParts:'No parts to place',pick:'Click a net in the list or press →. ',shown:'{0} shown',hideAll:'Hide all',pin:'Pin {0}',
+ undo:'Not done yet',placed:'Placed',space:'Space',noNet:'No net selected',noSteps:'No nets to measure',noParts:'No parts to place',pick:'Click a net in the list or press →. ',shown:'{0} shown',hideAll:'Hide all',pin:'Pin {0}',
  netColor:'Color of the net',colorN:'Color {0}',yellow:'Yellow, default',std:'Default',own:'Custom color',hide:'Hide',keep:'Keep visible',unselect:'Deselect',
  sides:'The points are on different sides',beep:'Beeps',noBeep:'No beep',result:'Result: <b>{0}</b>',rOk:'beeps',rBad:'no beep',notYet:'Not measured yet',open:'No continuity: ',more:' and {0} more',
  unlinked:'not linked to a part',ordered:'on order',noStock:'out of stock',inStock:'{0} in stock',short:'{0} short, {1} needed',shortOrd:', {0} on order',guess:'Guessed from the value, please check',stockErr:'InvenTree could not be read',
@@ -89,7 +90,7 @@ en:{top:'Top side',bottom:'Bottom side',map:'Map: {0}',flipped:'Bottom side, fli
  sure:'Really delete everything?',reset:'Reset',pS:'{0} of {1} kinds picked, {2} parts',pB:'{0} of {1} placed',pN:'{0} of {1} nets visible',pT:'{0} of {1} measured',
  hRow:'row',hPicked:'picked, next',hColors:'colors',hDark:'light / dark',hPart:'previous / next part',hNet:'previous / next net',hStep:'previous / next measurement',hUnsel:'deselect net',hNetCol:'net color',hKind:'other kind of part',hNet2:'other net',hPlaced:'placed',hShow:'show / hide',hBeep:'beeps, next',hNoBeep:'no beep, next',hSide:'flip board',hZoom:'zoom',hView:'view',hLang:'Deutsch',
  dnp:'Left out, do not populate: {0}',unfilled:'Some copper areas are not filled. In KiCad press B, save and create the page again.',
- ctrl:'Ctrl',save:'Save progress',load:'Load progress',file:'progress',badFile:'This is not a Platinen-BOM progress file.',otherBoard:'This file belongs to the board "{0}". Load it anyway?',replace:'Replace the current progress with the file from {0}?',dropped:'Loaded. {0} entries do not exist on this board any more and were left out.'},
+ vias:'Vias',viasOff:'{0} vias, set by hand?',viasOn:'{0} of {1} vias set',on:'Show',off:'Hide',viaHoles:'{0} mm hole, {1} mm pad',viaSet:'Set',viaBoth:'Solder on both sides',hVias:'vias on / off',ctrl:'Ctrl',save:'Save progress',load:'Load progress',file:'progress',badFile:'This is not a Platinen-BOM progress file.',otherBoard:'This file belongs to the board "{0}". Load it anyway?',replace:'Replace the current progress with the file from {0}?',dropped:'Loaded. {0} entries do not exist on this board any more and were left out.'},
 de:{top:'Oberseite',bottom:'Unterseite',map:'Karte: {0}',flipped:'Unterseite, gewendet',
  mS:'Stückliste',mB:'Bestücken',mN:'Netze',mT:'Testen',keyS:'s',keyB:'b',keyN:'n',keyT:'t',keyHide:'a',
  v1:'Werkbank',v1t:'Liste, Zoom, Karte und Details zugleich',v2:'Fokus',v2t:'Zoom groß, Schrift aus Abstand lesbar',v3:'Beide Seiten',v3t:'Ober- und Unterseite immer sichtbar',view:'Ansicht',list:'Liste',other:'English',
@@ -106,22 +107,33 @@ de:{top:'Oberseite',bottom:'Unterseite',map:'Karte: {0}',flipped:'Unterseite, ge
  sure:'Wirklich alles löschen?',reset:'Zurücksetzen',pS:'{0} von {1} Sorten herausgesucht, {2} Bauteile',pB:'{0} von {1} bestückt',pN:'{0} von {1} Netze eingeblendet',pT:'{0} von {1} gemessen',
  hRow:'Zeile',hPicked:'herausgesucht, weiter',hColors:'Farben',hDark:'hell / dunkel',hPart:'Bauteil zurück / weiter',hNet:'Netz zurück / weiter',hStep:'Messung zurück / weiter',hUnsel:'Netz abwählen',hNetCol:'Netzfarbe',hKind:'andere Bauteilsorte',hNet2:'anderes Netz',hPlaced:'bestückt',hShow:'ein- / ausblenden',hBeep:'piept, weiter',hNoBeep:'piept nicht, weiter',hSide:'Seite wechseln',hZoom:'Zoom',hView:'Ansicht',hLang:'English',
  dnp:'Weggelassen, nicht bestücken: {0}',unfilled:'Einige Kupferflächen sind nicht gefüllt. In KiCad B drücken, speichern und die Seite neu erzeugen.',
- ctrl:'Strg',save:'Stand sichern',load:'Stand laden',file:'stand',badFile:'Das ist keine Datei mit einem Platinen-BOM-Stand.',otherBoard:'Diese Datei gehört zur Platine „{0}“. Trotzdem laden?',replace:'Den jetzigen Stand durch die Datei vom {0} ersetzen?',dropped:'Geladen. {0} Einträge gibt es auf dieser Platine nicht mehr, sie wurden weggelassen.'}};
+ vias:'Vias',viasOff:'{0} Vias, von Hand setzen?',viasOn:'{0} von {1} Vias gesetzt',on:'Einschalten',off:'Ausschalten',viaHoles:'{0} mm Bohrung, {1} mm Pad',viaSet:'Gesetzt',viaBoth:'Auf beiden Seiten löten',hVias:'Vias ein / aus',ctrl:'Strg',save:'Stand sichern',load:'Stand laden',file:'stand',badFile:'Das ist keine Datei mit einem Platinen-BOM-Stand.',otherBoard:'Diese Datei gehört zur Platine „{0}“. Trotzdem laden?',replace:'Den jetzigen Stand durch die Datei vom {0} ersetzen?',dropped:'Geladen. {0} Einträge gibt es auf dieser Platine nicht mehr, sie wurden weggelassen.'}};
 let LANG=L10N[EX.lang]?EX.lang:'en';try{const l=localStorage.getItem('platinen-bom:lang');if(L10N[l])LANG=l}catch(e){}
 const tr=(k,...a)=>(L10N[LANG][k]??L10N.en[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]),K=k=>L10N[LANG][k];
 function sprache(){LANG=LANG=='en'?'de':'en';try{localStorage.setItem('platinen-bom:lang',LANG)}catch(e){}neu(true)}
 const $=q=>document.querySelector(q),body=document.body,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MOD={s:'S',b:'B',n:'N',t:'T'},GELB='#ffd23f',FARB=['#ff8a5b','#7ce0ff','#f48fe0','#b9f261','#c7a6ff','#6ff0c0','#ffb0a0','#9db8ff'];
+const MOD={s:'S',b:'B',n:'N',t:'T'},GELB='#ffd23f',VIA='#ffa15c',FARB=['#ff8a5b','#7ce0ff','#f48fe0','#b9f261','#c7a6ff','#6ff0c0','#ffb0a0','#9db8ff'];
 const kurz=n=>n.replace(/^\//,'').replace(/([~_^])\{([^}]*)\}/g,'$1$2'),SN=s=>tr(s=='F'?'top':'bottom');
 // ---- Prepare data
-const nets={};
+const nets={},bb=D.edges_bbox;
 D.footprints.forEach(f=>f.pads.forEach(p=>{p.fp=f;if(p.net)(nets[p.net]??=[]).push(p)}));
 const netL=Object.keys(nets).filter(n=>nets[n].length>1).sort((a,b)=>nets[b].length-nets[a].length||a.localeCompare(b));
 const ART={C:'C',R:'R',RN:'RN',RP:'RN',L:'L',FB:'FB',D:'D',LED:'LED',Q:'Q',T:'Q',U:'U',IC:'U',J:'J',P:'J',X:'J',CN:'J',CON:'J',K:'K',F:'F',SW:'SW',S:'SW',Y:'Y',TP:'TP',JP:'JP',BT:'BT',M:'M',AE:'AE',ANT:'AE',RV:'RV',TH:'TH',RT:'TH'};
 const art=r=>ART[r.replace(/[^A-Za-z].*$/,'').toUpperCase()]||'other_';
-const smd=f=>f.smd!=null?!!f.smd:f.pads.every(p=>p.type!='th'),teile=[],gruppen=[];
+const smd=f=>f.smd!=null?!!f.smd:f.pads.every(p=>p.type!='th'),bt=[],bg=[];
 for(const [t,s,w]of[['topSmd','F',true],['botSmd','B',true],['topTh','F',false],['botTh','B',false]])
- for(const g of D.bom[s]){const r=g.filter(x=>smd(D.footprints[x[1]])==w);if(!r.length)continue;const G={t,s,val:D.bom.fields[r[0][1]][0],fp:D.bom.fields[r[0][1]][1],von:teile.length,n:r.length};gruppen.push(G);r.forEach(x=>teile.push({ref:x[0],blk:EX.block[x[0]]||'',art:art(x[0]),f:D.footprints[x[1]],g:G}))}
+ for(const g of D.bom[s]){const r=g.filter(x=>smd(D.footprints[x[1]])==w);if(!r.length)continue;const G={t,s,val:D.bom.fields[r[0][1]][0],fp:D.bom.fields[r[0][1]][1],von:bt.length,n:r.length};bg.push(G);r.forEach(x=>bt.push({ref:x[0],blk:EX.block[x[0]]||'',art:art(x[0]),f:D.footprints[x[1]],g:G}))}
+// Vias to be set by hand: only those that go right through. Known by their position, numbered along a short way over the board.
+const vt=[],vg=[];
+{const at=t=>'via:'+t.start.join(','),B=new Set(D.tracks.B.filter(t=>t.drillsize).map(at)),m=new Map;
+ for(const t of D.tracks.F)if(t.drillsize&&B.has(at(t))){const k=t.drillsize+'|'+t.width;m.has(k)||m.set(k,new Map);m.get(k).set(at(t),t)}
+ for(const l of[...m.values()].sort((a,b)=>b.size-a.size)){const r=[...l.values()],{drillsize:d,width:w}=r[0],G={t:'vias',s:'F',val:'Via',d,w,von:vt.length,n:r.length};vg.push(G);let p=[bb.minx,bb.miny];
+  while(r.length){let j=0,e=1/0;r.forEach((t,i)=>{const q=Math.hypot(t.start[0]-p[0],t.start[1]-p[1]);if(q<e){e=q;j=i}});const t=r.splice(j,1)[0];p=t.start;
+   vt.push({ref:at(t),name:'V'+(vt.length+1),via:1,blk:'',art:'',g:G,f:{smd:0,layer:'F',drawings:[],bbox:{pos:p,angle:0,size:[w,w],relpos:[-w/2,-w/2]},pads:[{pos:p,angle:0,size:[w,w],shape:'circle',type:'th',drillsize:[d,d],layers:['F','B'],net:t.net,nr:''}]}})}}}
+// What there is to place: the parts, with the vias in front if they are switched on
+let teile=bt,gruppen=bg;
+function viasAn(an){S.v=!!an&&vt.length>0;teile=S.v?[...vt,...bt]:bt;gruppen=S.v?[...vg,...bg.map(g=>({...g,von:g.von+vt.length,g}))]:bg}
+function vias(){const k=teile[S.i.b];viasAn(!S.v);sicher=0;const i=S.v?vt.findIndex(t=>!S.done.has(t.ref)):teile.indexOf(k);S.i.b=Math.max(0,i);neu(seiteAuto())}
 const steps=[];
 // Short chain per net: try every pad as start (only some on huge nets), avoid changing sides
 const weg=(a,b)=>Math.hypot(a.pos[0]-b.pos[0],a.pos[1]-b.pos[1])+(a.layers.some(l=>b.layers.includes(l))?0:500);
@@ -136,19 +148,19 @@ const zeilen=(()=>{const m=new Map;for(const t of teile){const k=[t.art,t.g.val,
 // ---- Colors per block or kind of part. Yellow is reserved for the selection.
 const HAT=teile.some(t=>EX.block[t.ref]),farben={};
 for(const w of['blk','art']){const l=[...new Set(teile.map(t=>t[w]))].sort((a,b)=>(a=='')-(b=='')),n=l.length;farben[w]=new Map(l.map((x,i)=>{const j=i*(n%2?2:1)%n;return[x,x==''?'#c3cbcc':`oklch(${i%2?.71:.87} ${i%2?.125:.085} ${(118+j*318/n)%360})`]}))}
-const farbe=t=>farben[S.c].get(t[S.c]),nam=(x,w=S.c)=>w=='art'?tr(x):x||tr('noBlock');
+const farbe=t=>t.via?VIA:farben[S.c].get(t[S.c]),nam=(x,w=S.c)=>w=='art'?tr(x):x||tr('noBlock');
 // ---- State, kept in the browser per board
-const S={l:1,m:'b',i:{s:0,b:0,n:0,t:0},hol:new Set,side:'F',z:1,done:new Set,vis:new Map,nf:{},erg:{},c:HAT?'blk':'art'};
+const S={l:1,m:'b',i:{s:0,b:0,n:0,t:0},hol:new Set,side:'F',z:1,done:new Set,vis:new Map,nf:{},erg:{},v:false,c:HAT?'blk':'art'};
 const KEY='platinen-bom:'+EX.name+':'+EX.id;
 // Takes over a saved state, checked against this board because it can come from a file. Returns how many entries no longer fit.
 function laden(o){
- const arr=x=>Array.isArray(x)?x:[],obj=x=>x&&typeof x=='object'?x:{},hex=f=>/^#[0-9a-f]{6}$/i.test(f),refs=new Set(teile.map(t=>t.ref)),keys=new Set(steps.map(s=>s.k)),netz=n=>Object.hasOwn(nets,n);
+ const arr=x=>Array.isArray(x)?x:[],obj=x=>x&&typeof x=='object'?x:{},hex=f=>/^#[0-9a-f]{6}$/i.test(f),refs=new Set([...bt,...vt].map(t=>t.ref)),keys=new Set(steps.map(s=>s.k)),netz=n=>Object.hasOwn(nets,n);
  const done=arr(o.done).filter(r=>refs.has(r)),hol=arr(o.hol).map(k=>zeilen.find(z=>k==z.k||String(k).endsWith('|'+z.val+'|'+z.fp))?.k).filter(Boolean),erg=Object.entries(obj(o.erg)).filter(([k,v])=>keys.has(k)&&(v=='ok'||v=='x')),vis=arr(o.vis).filter(v=>Array.isArray(v)&&netz(v[0])&&hex(v[1])),nf=Object.entries(obj(o.nf)).filter(([n,f])=>netz(n)&&hex(f));
- const pos=(k,n,min=0)=>Math.max(min,Math.min(n-1,Number.isInteger(obj(o.i)[k])?o.i[k]:0));
+ viasAn(o.v===true);const pos=(k,n,min=0)=>Math.max(min,Math.min(n-1,Number.isInteger(obj(o.i)[k])?o.i[k]:0));
  Object.assign(S,{done:new Set(done),hol:new Set(hol),erg:Object.fromEntries(erg),vis:new Map(vis),nf:Object.fromEntries(nf),l:[1,2,3].includes(o.l)?o.l:1,m:Object.hasOwn(MOD,o.m)?o.m:'b',i:{s:pos('s',zeilen.length),b:pos('b',teile.length),n:pos('n',netL.length,-1),t:pos('t',steps.length)}});
  if(o.c=='art'||o.c=='blk'&&HAT)S.c=o.c;document.documentElement.toggleAttribute('data-dark',!!o.dark);
  return arr(o.done).length-done.length+arr(o.hol).length-hol.length+Object.keys(obj(o.erg)).length-erg.length+arr(o.vis).length-vis.length}
-const stand=()=>({l:S.l,m:S.m,i:S.i,c:S.c,nf:S.nf,erg:S.erg,done:[...S.done],hol:[...S.hol],vis:[...S.vis],dark:document.documentElement.hasAttribute('data-dark')});
+const stand=()=>({l:S.l,m:S.m,v:S.v,i:S.i,c:S.c,nf:S.nf,erg:S.erg,done:[...S.done],hol:[...S.hol],vis:[...S.vis],dark:document.documentElement.hasAttribute('data-dark')});
 try{const o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('bestueckung:'+EX.name)||'{}');if(o.l)laden(o)}catch(e){}
 function merke(){try{localStorage.setItem(KEY,JSON.stringify(stand()))}catch(e){}}
 // The same state as a file, for a backup or another computer
@@ -161,7 +173,7 @@ async function oeffnen(f){let d;try{d=JSON.parse(await f.text())}catch(e){}
  const weg=laden(d.state);sicher=0;seiteAuto();neu(true);if(weg)alert(tr('dropped',weg))}
 const cur=()=>S.m=='s'?zeilen[S.i.s]:S.m=='b'?teile[S.i.b]:S.m=='n'?netL[S.i.n]:steps[S.i.t];
 // ---- Drawing
-const bb=D.edges_bbox,G=Math.PI/180;
+const G=Math.PI/180;
 function pfad(d){if(d.p2)return d.p2;const p=new Path2D;
  if(d.svgpath)p.addPath(new Path2D(d.svgpath));
  else if(d.type=='segment'){p.moveTo(...d.start);p.lineTo(...d.end)}
@@ -201,6 +213,7 @@ function male(sec,side,v,karte){
  for(const d of D.drawings.copper[side])form(c,d,fa.t);for(const t of D.tracks[side])bahn(c,t,fa.t);
  c.globalAlpha=.8;for(const d of D.drawings.silkscreen[side])(d.type=='text'?schrift:form)(c,d,'#e9f0ec');c.globalAlpha=1;
  for(const f of D.footprints){const T=S.done.has(f.ref);for(const q of f.drawings)if(q.layer==side)form(c,q.drawing,'#cfc8b4');for(const p of f.pads)if(p.layers.includes(side))pad(c,p,T?'#62b98a':'#cfc8b4')}
+ if(S.m=='b'&&S.v)for(const t of vt)pad(c,t.f.pads[0],S.done.has(t.ref)?'#62b98a':VIA);
  if(hn){c.fillStyle=side=='F'?'rgba(8,26,22,.55)':'rgba(8,18,36,.55)';c.fill(umriss,'evenodd')}
  for(const [n,col]of S.vis)if(n!=hn)netz(c,n,side,col);
  if(hn)netz(c,hn,side,S.nf[hn]||GELB);
@@ -208,7 +221,7 @@ function male(sec,side,v,karte){
  c.strokeStyle='#000';c.lineWidth=1/s;c.stroke(umriss);
  let punkte=[];
  if(S.m=='b'&&k){const f=k.f,b=f.bbox;punkte=[b.pos];
-  const hier=f.layer==side;if(hier||!smd(f)){for(const p of f.pads)if(p.layers.includes(side))pad(c,p,'#ffd23f')}
+  const hier=k.via||f.layer==side;if(hier||!smd(f)){for(const p of f.pads)if(p.layers.includes(side))pad(c,p,'#ffd23f')}
   if(hier){c.save();c.translate(...b.pos);c.rotate(-b.angle*Math.PI/180);c.translate(...b.relpos);c.fillStyle='rgba(255,210,63,.22)';c.fillRect(0,0,...b.size);c.strokeStyle='#ffd23f';c.lineWidth=(karte?2.5:4)/s;c.strokeRect(0,0,...b.size);c.restore()}
  }else if(S.m=='t'&&k)punkte=[k.a.pos,k.b.pos];
  c.setTransform(r,0,0,r,0,0);
@@ -236,16 +249,17 @@ const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
 function fahre(sofort){cancelAnimationFrame(raf);if(S.m=='s')return;Z=ziel();if(sofort||ruhig.matches||document.hidden){V=Z;return alles()}
  const a={...V},t0=performance.now();(function f(t){const u=Math.min(1,Math.max(0,(t-t0)/240)),e=1-(1-u)**3;V={x:a.x+(Z.x-a.x)*e,y:a.y+(Z.y-a.y)*e,s:a.s+(Z.s-a.s)*e};alles();if(u<1)raf=requestAnimationFrame(f)})(t0)}
 // ---- User interface
+const mm=x=>x.toLocaleString(LANG,{maximumFractionDigits:2}),bau=g=>g.d?tr('viaHoles',mm(g.d),mm(g.w)):g.fp;
 function liste(){let h='';
- if(S.m=='b'){const k=cur();h=`<div class="leg"><p>${tr('color',tr(S.c=='blk'?'byBlock':'byKind'))}${HAT?`<button data-a="farbe">${tr(S.c=='blk'?'byKind':'byBlock')} <kbd>C</kbd></button>`:''}</p><div>${[...farben[S.c]].map(([n,f])=>`<button data-i="${teile.findIndex(t=>t[S.c]==n)}" title="${esc(nam(n))}" class="${k?.[S.c]==n?'on':''}" style="--c:${f}"><span>${esc(nam(n))}</span></button>`).join('')}</div></div><div class="rows">`;
-  let t='';for(const g of gruppen){if(g.t!=t)h+=`<h3>${tr(t=g.t)}</h3>`;const on=k.g==g;h+=`<div class="gr${on?' on':''}"><div>${esc(g.val)}<small title="${esc(g.fp)}">${esc(g.fp)}</small></div><div class="ch">`;for(let i=g.von;i<g.von+g.n;i++)h+=`<button data-i="${i}" style="--c:${farbe(teile[i])}" title="${esc(nam(teile[i][S.c]))}" class="${i==S.i.b?'on ':''}${S.done.has(teile[i].ref)?'ok':''}">${esc(teile[i].ref)}</button>`;h+='</div></div>'}}
+ if(S.m=='b'){const k=cur();h=`<div class="leg"><p>${tr('color',tr(S.c=='blk'?'byBlock':'byKind'))}${HAT?`<button data-a="farbe">${tr(S.c=='blk'?'byKind':'byBlock')} <kbd>C</kbd></button>`:''}</p><div>${[...farben[S.c]].map(([n,f])=>`<button data-i="${teile.findIndex(t=>t[S.c]==n)}" title="${esc(nam(n))}" class="${k?.[S.c]==n?'on':''}" style="--c:${f}"><span>${esc(nam(n))}</span></button>`).join('')}</div></div>${vt.length?`<p class="via"><span>${S.v?tr('viasOn',vt.filter(t=>S.done.has(t.ref)).length,vt.length):tr('viasOff',vt.length)}</span><button data-a="vias" aria-pressed="${S.v}">${tr(S.v?'off':'on')} <kbd>V</kbd></button></p>`:''}<div class="rows">`;
+  let t='';for(const g of gruppen){if(g.t!=t)h+=`<h3>${tr(t=g.t)}</h3>`;const on=k.g==(g.g||g),fp=bau(g);h+=`<div class="gr${on?' on':''}"><div>${g.d?g.n+' × ':''}${esc(g.val)}<small title="${esc(fp)}">${esc(fp)}</small></div><div class="ch">`;for(let i=g.von;i<g.von+g.n;i++)h+=`<button data-i="${i}" style="--c:${farbe(teile[i])}" title="${esc(teile[i].via?netzN(teile[i].f.pads[0]):nam(teile[i][S.c]))}" class="${i==S.i.b?'on ':''}${S.done.has(teile[i].ref)?'ok':''}">${esc(teile[i].name||teile[i].ref)}</button>`;h+='</div></div>'}}
  else{h='<div class="rows">';if(S.m=='n')netL.forEach((n,i)=>{const c=S.vis.get(n);h+=`<button class="nz${i==S.i.n?' on':''}" data-i="${i}" aria-pressed="${i==S.i.n}"><i style="${c?`background:${c};border-color:${c}`:''}"></i>${esc(kurz(n))}<span>${tr('pads',nets[n].length)}</span></button>`});
  else netL.forEach(n=>{const r=steps.filter(s=>s.n==n).map(s=>S.erg[s.k]),ok=r.filter(x=>x=='ok').length,x=r.filter(x=>x=='x').length;h+=`<button class="nz${cur()?.n==n?' on':''}${x?' schlecht':ok==r.length?' gut':''}" data-i="${sVon[n]}">${esc(kurz(n))}<span>${x?tr('errors',x):ok==r.length?tr('good'):tr('nOf',ok,r.length)}</span></button>`})}
- const alt=$('.rows')?.scrollTop||0;$('#liste').innerHTML=h+'</div>';$('.rows').scrollTop=alt;const R=$('.rows'),o=R.querySelector('.on');if(o){const a=o.getBoundingClientRect(),b=R.getBoundingClientRect();if(a.top<b.top)R.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)R.scrollTop+=a.bottom-b.bottom+8}}
+ const alt=$('.rows')?.scrollTop||0;$('#liste').innerHTML=h+'</div>';$('.rows').scrollTop=alt;const R=$('.rows');for(const o of[R.querySelector('.on'),R.querySelector('.ch .on')])if(o){const a=o.getBoundingClientRect(),b=R.getBoundingClientRect();if(a.top<b.top)R.scrollTop-=b.top-a.top+8;else if(a.bottom>b.bottom)R.scrollTop+=a.bottom-b.bottom+8}}
 const ort=p=>tr(p.layers.length>1?'reachBoth':p.layers[0]=='F'?'reachTop':'reachBot');
 const netzN=p=>!p.net||p.net.startsWith('unconn')?tr('nc'):kurz(p.net);
 function info(){const k=cur();let h='';const n=(t,x=0)=>`style="--n:${Math.max(x,String(t).length)}"`;
- if(S.m=='b'&&k){const g=k.g,nx=teile[S.i.b+1],P=k.f.pads.filter(p=>!p.np&&(p.nr||p.net));h=`<div><div class="ref" ${n(k.ref,3)}>${esc(k.ref)}</div><div class="val" ${n(g.val,8)}>${esc(g.val)}</div><div class="fp">${esc(tr(k.art))}, ${esc(g.fp)}</div></div>${HAT?`<div><div class="blk" style="--c:${farben.blk.get(k.blk)}">${esc(nam(k.blk,'blk'))}</div></div>`:''}<div><div class="pins${P.length>6?' viel':''}">${P.map(p=>`<div><b>${esc(p.nr)}</b><span>${esc(netzN(p))}</span></div>`).join('')}</div></div><div><div class="nn">${g.n>1?tr('sameVal',S.i.b-g.von+1,g.n):tr('single')}. ${tr('next')}${nx?`<b>${esc(nx.ref)}</b> ${esc(nx.g.val)}${nx.g.s!=g.s?tr('flip'):''}`:tr('done')}</div></div><div class="tun"><button class="h" data-a="tu">${tr(S.done.has(k.ref)?'undo':'placed')} <kbd>${tr('space')}</kbd></button></div>`}
+ if(S.m=='b'&&k){const g=k.g,von=k.via?g.von:g.von+(S.v?vt.length:0),nx=teile[S.i.b+1],nn=k.via?netzN(k.f.pads[0]):g.val,P=k.f.pads.filter(p=>!p.np&&(p.nr||p.net));h=`<div><div class="ref" ${n(k.name||k.ref,3)}>${esc(k.name||k.ref)}</div><div class="val" ${n(nn,8)}>${esc(nn)}</div><div class="fp">${k.via?bau(g):esc(tr(k.art))+', '+esc(g.fp)}</div></div>${k.via?`<div><div class="blk" style="--c:${VIA}">${tr('viaBoth')}</div></div>`:HAT?`<div><div class="blk" style="--c:${farben.blk.get(k.blk)}">${esc(nam(k.blk,'blk'))}</div></div>`:''}${k.via?'':`<div><div class="pins${P.length>6?' viel':''}">${P.map(p=>`<div><b>${esc(p.nr)}</b><span>${esc(netzN(p))}</span></div>`).join('')}</div></div>`}<div><div class="nn">${k.via?tr('nOf',S.i.b-von+1,g.n):g.n>1?tr('sameVal',S.i.b-von+1,g.n):tr('single')}. ${tr('next')}${nx?`<b>${esc(nx.name||nx.ref)}</b> ${esc(nx.via?netzN(nx.f.pads[0]):nx.g.val)}${!nx.via&&nx.g.s!=(k.via?S.side:g.s)?tr('flip'):''}`:tr('done')}</div></div><div class="tun"><button class="h" data-a="tu">${S.done.has(k.ref)?tr('undo'):k.via?tr('viaSet'):tr('placed')} <kbd>${tr('space')}</kbd></button></div>`}
  else if(!k)h=`<div><div class="val" ${n('',14)}>${tr(S.m=='n'?'noNet':S.m=='b'?'noParts':'noSteps')}</div>${S.m=='n'?`<div class="nn">${tr('pick')}${S.vis.size?tr('shown',S.vis.size):''}</div>`:''}</div>${S.vis.size&&S.m=='n'?`<div class="tun"><button data-a="leer">${tr('hideAll')} <kbd>${K('keyHide').toUpperCase()}</kbd></button></div>`:''}`;
  else if(S.m=='n')h=`<div><div class="ref" ${n(kurz(k),6)}>${esc(kurz(k))}</div><div class="nn">${tr('pads',nets[k].length)}</div></div><div><div class="pins${nets[k].length>8?' viel':''}">${nets[k].map(p=>`<div><b>${esc(p.fp.ref)}</b><span>${tr('pin',esc(p.nr))}</span></div>`).join('')}</div></div><div class="fw" role="group" aria-label="${tr('netColor')}">${[GELB,...FARB].map((f,i)=>`<button data-f="${f}" style="--c:${f}" aria-label="${i?tr('colorN',i):tr('yellow')}" title="${i?tr('colorN',i):tr('std')}" aria-pressed="${(S.nf[k]||GELB)==f}"></button>`).join('')}<input type="color" value="${S.nf[k]||GELB}" aria-label="${tr('own')}" title="${tr('own')}"></div><div class="tun"><button class="h" data-a="tu">${tr(S.vis.has(k)?'hide':'keep')} <kbd>${tr('space')}</kbd></button><button data-a="ab">${tr('unselect')} <kbd>Esc</kbd></button><button data-a="leer">${tr('hideAll')} <kbd>${K('keyHide').toUpperCase()}</kbd></button></div>`;
  else{const v=sVon[k.n],a=nets[k.n].length-1,e=S.erg[k.k],f=steps.filter(s=>S.erg[s.k]=='x');
@@ -264,31 +278,31 @@ function stueckliste(){const st=LG&&(LG.ref?tr('asOf',new Date(LG.time).toLocale
  zeilen.forEach((z,i)=>{const w=S.hol.has(z.k);if(z.art!=a)h+=`<tr class="ar"><td colspan="6">${esc(tr(a=z.art))}</td></tr>`;
   h+=`<tr class="z${w?' weg':''}${i==S.i.s?' cur':''}" data-z="${i}"><td><button class="hk" aria-pressed="${w}" aria-label="${esc(tr('picked',z.val))}">${w?'✓':''}</button></td><td class="an">${z.t.length} ×</td><td class="we">${esc(z.val)}</td><td><div class="ch">${z.t.map(t=>`<button data-r="${teile.indexOf(t)}" style="--c:${farbe(t)}" title="${esc(tr('showOnBoard',nam(t[S.c])))}">${esc(t.ref)}</button>`).join('')}</div></td>${LG?`<td class="la">${LG.ref?ortZelle(z):`<small title="${esc(LG.error)}">${tr('stockErr')}</small>`}</td>`:''}<td class="fu">${esc(z.fp)}</td></tr>`});
  const e=$('#stl'),y=e.scrollTop;e.innerHTML=h+'</tbody></table>'+[EX.dnp.length&&tr('dnp',EX.dnp.join(', ')),EX.unfilled&&tr('unfilled')].filter(Boolean).map(x=>`<p class="hin">${esc(x)}</p>`).join('');e.scrollTop=y;if(!e.querySelector('.cur'))return;const o=e.querySelector('.cur').getBoundingClientRect(),b=e.getBoundingClientRect();if(e.scrollHeight>e.clientHeight+2){if(o.top<b.top+40)e.scrollTop-=b.top+44-o.top;else if(o.bottom>b.bottom)e.scrollTop+=o.bottom-b.bottom+10}}
-function kopf(){body.dataset.l=S.l;body.dataset.m=S.m;document.documentElement.lang=LANG;$('#wahl').setAttribute('aria-label',tr('view'));$('#liste').setAttribute('aria-label',tr('list'));$('#stl').setAttribute('aria-label',tr('mS'));$('#spr').innerHTML=tr('other')+' <kbd>L</kbd>';
+function kopf(){body.dataset.l=S.l;body.dataset.m=S.m;document.documentElement.lang=LANG;$('#wahl').setAttribute('aria-label',tr('view'));$('#liste').setAttribute('aria-label',tr('list'));$('#stl').setAttribute('aria-label',tr('mS'));
  $('#wahl').innerHTML=[1,2,3].map(i=>`<button data-l="${i}" title="${tr('v'+i+'t')}" aria-pressed="${S.l==i}">${tr('v'+i)} <kbd>${i}</kbd></button>`).join('');
  document.title=$('#titel').textContent=D.metadata.title||EX.name;$('#reset').hidden=S.m=='n';$('#reset').textContent=tr(sicher?'sure':'reset');
  $('#modi').innerHTML=Object.entries(MOD).map(([k,v])=>`<button data-m="${k}" aria-pressed="${S.m==k}">${tr('m'+v)} <kbd>${K('key'+v).toUpperCase()}</kbd></button>`).join('');
- const [a,g]=S.m=='s'?[S.hol.size,zeilen.length]:S.m=='b'?[S.done.size,teile.length]:S.m=='n'?[S.vis.size,netL.length]:[Object.keys(S.erg).length,steps.length];
- $('#ft').textContent=tr('p'+MOD[S.m],a,g,teile.length);$('#fb').style.width=100*a/(g||1)+'%';
+ const [a,g]=S.m=='s'?[S.hol.size,zeilen.length]:S.m=='b'?[teile.filter(t=>S.done.has(t.ref)).length,teile.length]:S.m=='n'?[S.vis.size,netL.length]:[Object.keys(S.erg).length,steps.length];
+ $('#ft').textContent=tr('p'+MOD[S.m],a,g,bt.length);$('#fb').style.width=100*a/(g||1)+'%';
  const b=$('#seite');b.className='seite '+S.side;b.innerHTML=SN(S.side)+' <kbd>F</kbd>';
  const L=(q,s,t,aus)=>{const e=$(q);e.className='p cv '+s+(aus?' aus':'');e.querySelector('label').textContent=t};
  L('#buehne',S.side,SN(S.side));L('#karteF',S.l==3?'F':S.side,S.l==3?tr('top'):tr('map',SN(S.side)),S.l==3&&S.side!='F');L('#karteB','B',tr('flipped'),S.side!='B');
- const sp=tr('space'),H=S.m=='s'?[['↑  ↓','hRow'],[sp,'hPicked'],HAT&&['C','hColors'],['D','hDark']]:[['←  →',S.m=='b'?'hPart':S.m=='n'?'hNet':'hStep'],S.m=='n'&&['Esc','hUnsel'],S.m=='n'&&['C','hNetCol'],S.m=='b'&&HAT&&['C','hColors'],S.m!='n'&&['↑  ↓',S.m=='b'?'hKind':'hNet2'],[sp,S.m=='b'?'hPlaced':S.m=='n'?'hShow':'hBeep'],S.m=='t'&&['X','hNoBeep'],['F','hSide'],['+  −','hZoom'],['1  2  3','hView'],['D','hDark']];
- $('#tasten').innerHTML=H.filter(Boolean).map(k=>`<span><kbd>${k[0]}</kbd> ${tr(k[1])}</span>`).join('')+`<div><button data-a="save">${tr('save')} <kbd>${tr('ctrl')}+S</kbd></button><button data-a="load">${tr('load')} <kbd>${tr('ctrl')}+O</kbd></button></div>`}
+ const sp=tr('space'),H=S.m=='s'?[['↑  ↓','hRow'],[sp,'hPicked'],HAT&&['C','hColors'],['D','hDark']]:[['←  →',S.m=='b'?'hPart':S.m=='n'?'hNet':'hStep'],S.m=='n'&&['Esc','hUnsel'],S.m=='n'&&['C','hNetCol'],S.m=='b'&&HAT&&['C','hColors'],S.m=='b'&&S.l==2&&vt.length&&['V','hVias'],S.m!='n'&&['↑  ↓',S.m=='b'?'hKind':'hNet2'],[sp,S.m=='b'?'hPlaced':S.m=='n'?'hShow':'hBeep'],S.m=='t'&&['X','hNoBeep'],['F','hSide'],['+  −','hZoom'],['1  2  3','hView'],['D','hDark']];
+ $('#tasten').innerHTML=H.filter(Boolean).map(k=>`<span><kbd>${k[0]}</kbd> ${tr(k[1])}</span>`).join('')+`<div><button data-a="save">${tr('save')} <kbd>${tr('ctrl')}+S</kbd></button><button data-a="load">${tr('load')} <kbd>${tr('ctrl')}+O</kbd></button><button id="spr">${tr('other')} <kbd>L</kbd></button></div>`}
 function neu(sofort){kopf();if(S.m=='s'){stueckliste();return merke()}liste();info();fahre(sofort);merke()}
-function seiteAuto(){const k=cur();if(!k||S.m=='s')return false;const s=S.m=='b'?k.g.s:S.m=='t'?(k.a.layers.includes(S.side)&&k.b.layers.includes(S.side)?S.side:k.s):nets[k].some(p=>p.layers.includes(S.side))?S.side:nets[k][0].layers[0];const w=s!=S.side;S.side=s;return w}
+function seiteAuto(){const k=cur();if(!k||S.m=='s')return false;const s=S.m=='b'?k.via?S.side:k.g.s:S.m=='t'?(k.a.layers.includes(S.side)&&k.b.layers.includes(S.side)?S.side:k.s):nets[k].some(p=>p.layers.includes(S.side))?S.side:nets[k][0].layers[0];const w=s!=S.side;S.side=s;return w}
 // Set the color of a net; yellow = default. A net with its own color stays visible.
 function netzfarbe(f){const k=cur();if(S.m!='n'||!k)return;if(f==GELB){delete S.nf[k];S.vis.delete(k)}else{S.nf[k]=f;S.vis.set(k,f)}}
 function naechsteFarbe(){const k=cur();if(!k)return;const l=[GELB,...FARB];netzfarbe(l[(l.indexOf(S.nf[k]||GELB)+1)%l.length]);neu()}
 function ab(){const k=cur();if(S.m!='n'||!k)return;S.vis.delete(k);S.i.n=-1;neu()}
 function geh(i){sicher=0;const n=S.m=='s'?zeilen.length:S.m=='b'?teile.length:S.m=='n'?netL.length:steps.length;S.i[S.m]=Math.max(0,Math.min(n-1,i));neu(seiteAuto())}
-function sprung(d){if(S.m=='s')return geh(S.i.s+d);if(S.m=='n')return geh(S.i.n+d);if(!cur())return;if(S.m=='b'){const g=gruppen[Math.max(0,Math.min(gruppen.length-1,gruppen.indexOf(cur().g)+d))];return geh(g.von)}geh(sVon[netL[Math.max(0,Math.min(netL.length-1,netL.indexOf(cur().n)+d))]])}
+function sprung(d){if(S.m=='s')return geh(S.i.s+d);if(S.m=='n')return geh(S.i.n+d);if(!cur())return;if(S.m=='b'){const g=gruppen[Math.max(0,Math.min(gruppen.length-1,gruppen.findIndex(g=>(g.g||g)==cur().g)+d))];return geh(g.von)}geh(sVon[netL[Math.max(0,Math.min(netL.length-1,netL.indexOf(cur().n)+d))]])}
 function tu(x){const k=cur();if(!k)return;if(S.m=='s'){if(S.hol.delete(k.k))return neu();S.hol.add(k.k);geh(S.i.s+1)}else if(S.m=='b'){if(S.done.delete(k.ref))return neu();S.done.add(k.ref);geh(S.i.b+1)}else if(S.m=='n'){if(!S.vis.delete(k)){const u=[...S.vis.values()];S.vis.set(k,S.nf[k]||FARB.find(f=>!u.includes(f))||FARB[S.vis.size%8])}neu()}else{S.erg[k.k]=x?'x':'ok';geh(S.i.t+1)}}
 function modus(m){sicher=0;S.m=m;neu(seiteAuto())}
 function layout(l){S.l=l;kopf();neu(true)}
 function fw(){if(HAT){S.c=S.c=='blk'?'art':'blk';S.m=='s'?stueckliste():liste();merke()}}
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&/^[so]$/i.test(e.key)){e.preventDefault();return e.key.toLowerCase()=='s'?sichern():$('#datei').click()}if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input'))return;const k=e.key.length==1?e.key.toLowerCase():e.key,md=Object.keys(MOD).find(m=>K('key'+MOD[m])==k);if(md){e.preventDefault();return modus(md)}const A={ArrowRight:()=>geh(S.i[S.m]+1),ArrowLeft:()=>geh(S.i[S.m]-1),ArrowDown:()=>sprung(1),ArrowUp:()=>sprung(-1),' ':()=>tu(),x:()=>S.m=='t'&&tu(1),[K('keyHide')]:()=>{if(S.m=='n'){S.vis.clear();neu()}},l:()=>sprache(),f:()=>{if(S.m=='s')return;S.side=S.side=='F'?'B':'F';neu(true)},'+':()=>{S.z=Math.min(4,S.z*1.25);fahre()},'-':()=>{S.z=Math.max(.4,S.z/1.25);fahre()},d:()=>{body.parentNode.toggleAttribute('data-dark');merke()},c:()=>S.m=='n'?naechsteFarbe():(S.m=='b'||S.m=='s')&&fw(),Escape:()=>ab(),1:()=>S.m!='s'&&layout(1),2:()=>S.m!='s'&&layout(2),3:()=>S.m!='s'&&layout(3)}[k];if(A){e.preventDefault();A()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button'),z=e.target.closest('tr.z');if(b?.dataset.r){S.i.b=+b.dataset.r;return modus('b')}if(z){const i=+z.dataset.z,k=zeilen[i].k;S.i.s=i;S.hol.delete(k)||S.hol.add(k);return neu()}if(!b)return;b.blur();const d=b.dataset;if(d.f){netzfarbe(d.f);neu()}else if(d.l)layout(+d.l);else if(d.m)modus(d.m);else if(d.i){if(S.m=='n'&&+d.i==S.i.n)ab();else geh(+d.i)}else if(d.a=='ab')ab();else if(d.a=='farbe')fw();else if(d.a=='save')sichern();else if(d.a=='load')$('#datei').click();else if(b.id=='reset'){if(!sicher){sicher=1;kopf()}else{sicher=0;if(S.m=='s')S.hol.clear();else if(S.m=='b')S.done.clear();else S.erg={};geh(0)}}else if(b.id=='spr')sprache();else if(d.a=='tu')tu();else if(d.a=='x')tu(1);else if(d.a=='leer'){S.vis.clear();neu()}else if(b.id=='seite'){S.side=S.side=='F'?'B':'F';neu(true)}});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&/^[so]$/i.test(e.key)){e.preventDefault();return e.key.toLowerCase()=='s'?sichern():$('#datei').click()}if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input'))return;const k=e.key.length==1?e.key.toLowerCase():e.key,md=Object.keys(MOD).find(m=>K('key'+MOD[m])==k);if(md){e.preventDefault();return modus(md)}const A={ArrowRight:()=>geh(S.i[S.m]+1),ArrowLeft:()=>geh(S.i[S.m]-1),ArrowDown:()=>sprung(1),ArrowUp:()=>sprung(-1),' ':()=>tu(),x:()=>S.m=='t'&&tu(1),[K('keyHide')]:()=>{if(S.m=='n'){S.vis.clear();neu()}},l:()=>sprache(),v:()=>S.m=='b'&&vt.length&&vias(),f:()=>{if(S.m=='s')return;S.side=S.side=='F'?'B':'F';neu(true)},'+':()=>{S.z=Math.min(4,S.z*1.25);fahre()},'-':()=>{S.z=Math.max(.4,S.z/1.25);fahre()},d:()=>{body.parentNode.toggleAttribute('data-dark');merke()},c:()=>S.m=='n'?naechsteFarbe():(S.m=='b'||S.m=='s')&&fw(),Escape:()=>ab(),1:()=>S.m!='s'&&layout(1),2:()=>S.m!='s'&&layout(2),3:()=>S.m!='s'&&layout(3)}[k];if(A){e.preventDefault();A()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button'),z=e.target.closest('tr.z');if(b?.dataset.r){S.i.b=+b.dataset.r;return modus('b')}if(z){const i=+z.dataset.z,k=zeilen[i].k;S.i.s=i;S.hol.delete(k)||S.hol.add(k);return neu()}if(!b)return;b.blur();const d=b.dataset;if(d.f){netzfarbe(d.f);neu()}else if(d.l)layout(+d.l);else if(d.m)modus(d.m);else if(d.i){if(S.m=='n'&&+d.i==S.i.n)ab();else geh(+d.i)}else if(d.a=='ab')ab();else if(d.a=='farbe')fw();else if(d.a=='vias')vias();else if(d.a=='save')sichern();else if(d.a=='load')$('#datei').click();else if(b.id=='reset'){if(!sicher){sicher=1;kopf()}else{sicher=0;if(S.m=='s')S.hol.clear();else if(S.m=='b')teile.forEach(t=>S.done.delete(t.ref));else S.erg={};geh(0)}}else if(b.id=='spr')sprache();else if(d.a=='tu')tu();else if(d.a=='x')tu(1);else if(d.a=='leer'){S.vis.clear();neu()}else if(b.id=='seite'){S.side=S.side=='F'?'B':'F';neu(true)}});
 document.addEventListener('input',e=>{if(e.target.type=='color'){netzfarbe(e.target.value);liste();alles();merke()}});
 document.addEventListener('change',e=>{if(e.target.id=='datei'){const f=e.target.files[0];if(f)oeffnen(f).finally(()=>e.target.value='')}if(e.target.type=='color'){e.target.blur();neu()}});
 new ResizeObserver(()=>{passe();fahre(true)}).observe($('#buehne'));

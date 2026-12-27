@@ -9,14 +9,14 @@
   },
   "packages": {
     "url": "https://raw.githubusercontent.com/id3vi5er/platinen-bom/main/repository/packages.json",
-    "sha256": "5175ae5f9afd84cb43e4da3c32700fd3459afaff388207c236a1c3a603ba0beb",
-    "update_timestamp": 1798394778,
-    "update_time_utc": "2026-12-27 18:06:18"
+    "sha256": "0980813ef3b4dd3d1103bf28e9ce543336230f8252ebda5ad1a612cb1c9eb0f3",
+    "update_timestamp": 1798399573,
+    "update_time_utc": "2026-12-27 19:26:13"
   },
   "resources": {
     "url": "https://raw.githubusercontent.com/id3vi5er/platinen-bom/main/repository/resources.zip",
     "sha256": "9201aca64aafee369fba6b75491d1886ac23051789dc29873b2105c75e3adfc8",
-    "update_timestamp": 1798394778,
-    "update_time_utc": "2026-12-27 18:06:18"
+    "update_timestamp": 1798399573,
+    "update_time_utc": "2026-12-27 19:26:13"
   }
 }

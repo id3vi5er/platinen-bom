@@ -9,7 +9,7 @@ Macht aus einer KiCad-Platine eine HTML-Seite, die dich durch Heraussuchen, Best
 ## Was es kann
 
 - **Stückliste:** alle Bauteile nach Art und Wert, zum Abhaken beim Heraussuchen. Auf Wunsch mit Lagerort und Bestand aus InvenTree. ([Bild](images/parts-list.jpg))
-- **Bestücken:** Bauteil für Bauteil, gleiche Werte nacheinander. Die Karte zeigt, wo du gerade bist, die Farben zeigen die Baugruppe im Schaltplan.
+- **Bestücken:** Bauteil für Bauteil, gleiche Werte nacheinander. Die Karte zeigt, wo du gerade bist, die Farben zeigen die Baugruppe im Schaltplan. Setzt du die Vias selbst, zum Beispiel auf einer gefrästen Platine, schalte sie mit <kbd>V</kbd> dazu: Sie stehen dann vor den Bauteilen in der Liste, heben sich auf der Karte ab und lassen sich einzeln abhaken.
 - **Netze:** hervorheben, eingeblendet lassen und umfärben. Die Oberseite ist grün, die Unterseite blau. ([Bild](images/nets.jpg))
 - **Testen:** geführter Durchgangstest. Prüfspitzen auf A und B, dann „Piept“ oder „Piept nicht“, und es geht zur nächsten Messung. ([Bild](images/test.jpg))
 
@@ -52,6 +52,7 @@ Unter Windows geht es auch per Ziehen auf `Drop board here.bat`.
 | <kbd>+</kbd> <kbd>−</kbd> | Zoom |
 | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | Ansicht |
 | <kbd>C</kbd> | Farben |
+| <kbd>V</kbd> | Vias beim Bestücken ein / aus |
 | <kbd>A</kbd> | alle Netze ausblenden |
 | <kbd>Esc</kbd> | Netz abwählen |
 | <kbd>D</kbd> | hell / dunkel |

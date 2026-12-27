@@ -12,7 +12,7 @@ Turns a KiCad board into one HTML page that guides you through picking, placing 
 
 ![Parts list](images/parts-list.jpg)
 
-**Assemble:** part by part, equal values in a row. The map shows where on the board you are, the colors show the functional block. (Picture at the top)
+**Assemble:** part by part, equal values in a row. The map shows where on the board you are, the colors show the functional block. (Picture at the top) If you set the vias yourself, for example on a home-milled board, switch them on with <kbd>V</kbd>: they are listed before the parts, stand out on the map and can be ticked off one by one.
 
 **Nets:** highlight nets, keep several visible and give them colors. The top side is green, the bottom side blue.
 
@@ -61,6 +61,7 @@ On Windows you can also drag the board onto `Drop board here.bat`.
 | <kbd>+</kbd> <kbd>−</kbd> | zoom |
 | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | view |
 | <kbd>C</kbd> | colors |
+| <kbd>V</kbd> | vias on / off while assembling |
 | <kbd>H</kbd> | hide all nets |
 | <kbd>Esc</kbd> | deselect net |
 | <kbd>D</kbd> | light / dark |
