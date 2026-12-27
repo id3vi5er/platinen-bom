@@ -27,6 +27,17 @@
       ],
       "versions": [
         {
+          "version": "1.1.0",
+          "status": "stable",
+          "kicad_version": "8.0",
+          "kicad_version_max": "10",
+          "runtime": "swig",
+          "download_url": "https://github.com/id3vi5er/platinen-bom/releases/download/v1.1.0/platinen-bom-1.1.0-pcm.zip",
+          "download_sha256": "8a0a2fe68d7347c3e8442dfbd3d6ac0084c5ee0dc26fb33f9d008fde5cda172d",
+          "download_size": 45050,
+          "install_size": 107369
+        },
+        {
           "version": "1.0.0",
           "status": "stable",
           "kicad_version": "8.0",

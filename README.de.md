@@ -13,7 +13,7 @@ Macht aus einer KiCad-Platine eine HTML-Seite, die dich durch Heraussuchen, Best
 - **Netze:** hervorheben, eingeblendet lassen und umfärben. Die Oberseite ist grün, die Unterseite blau. ([Bild](images/nets.jpg))
 - **Testen:** geführter Durchgangstest. Prüfspitzen auf A und B, dann „Piept“ oder „Piept nicht“, und es geht zur nächsten Messung. ([Bild](images/test.jpg))
 
-Es gibt drei Ansichten: **Werkbank**, **Fokus** und **Beide Seiten**. Der Fortschritt bleibt im Browser gespeichert.
+Es gibt drei Ansichten: **Werkbank**, **Fokus** und **Beide Seiten**. Der Fortschritt bleibt im Browser gespeichert. **Stand sichern** schreibt ihn in eine Datei, **Stand laden** holt ihn zurück, auch auf einem anderen Rechner.
 
 ## Einrichten
 
@@ -56,6 +56,7 @@ Unter Windows geht es auch per Ziehen auf `Drop board here.bat`.
 | <kbd>Esc</kbd> | Netz abwählen |
 | <kbd>D</kbd> | hell / dunkel |
 | <kbd>L</kbd> | Deutsch / Englisch |
+| <kbd>Strg</kbd>+<kbd>S</kbd> <kbd>Strg</kbd>+<kbd>O</kbd> | Stand als Datei sichern, Stand laden |
 
 Auf Englisch heißen die Modustasten <kbd>P</kbd> <kbd>A</kbd> <kbd>N</kbd> <kbd>T</kbd>, und <kbd>H</kbd> blendet alle Netze aus.
 

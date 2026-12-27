@@ -9,11 +9,11 @@ body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--
 button{font:inherit;color:inherit;background:none;border:1px solid var(--lin);border-radius:4px;padding:5px 10px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gelb);outline-offset:1px}
 kbd{font:inherit;font-size:12px;border:1px solid currentColor;border-radius:3px;padding:0 5px;opacity:.75;white-space:nowrap}
-header{display:flex;gap:18px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+header{display:flex;gap:8px 12px;align-items:center;padding:8px 14px;flex-wrap:wrap}
 header b{font-size:17px;font-weight:600}
 .seg{display:flex}.seg button{border-radius:0;margin-left:-1px;background:var(--pan)}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--pan)}
-.fort{flex:1;min-width:140px;display:flex;align-items:center;gap:10px;color:var(--mut);white-space:nowrap}
+.fort{flex:1;min-width:max-content;display:flex;align-items:center;gap:10px;color:var(--mut);white-space:nowrap}
 .bar{flex:1;height:8px;background:var(--lin);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 .seite{color:#fff;border:0;padding:6px 14px;font-size:16px}.seite.F{background:var(--F)}.seite.B{background:var(--B)}
 main{flex:1;min-height:0;display:grid;gap:10px;padding:0 14px 8px}
@@ -56,7 +56,8 @@ h3{margin:10px 14px 4px;font-size:13px;font-weight:400;color:var(--mut)}
 #stl .weg .hk{background:var(--ok);border-color:var(--ok);color:var(--pan)}#stl .weg .an,#stl .weg .we{color:var(--mut);font-weight:400;text-decoration:line-through}
 @media(max-width:820px){#stl{overflow:visible}#stl .fu{display:none}#stl td,#stl th{padding:7px 8px}}
 @media print{body{height:auto;overflow:visible;background:#fff}header,footer{display:none}#stl{overflow:visible}#stl tr{break-inside:avoid}}
-footer{display:flex;gap:6px 18px;flex-wrap:wrap;padding:0 14px 10px;color:var(--mut);font-size:14px}
+footer{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:0 14px 10px;color:var(--mut);font-size:14px}
+footer div{margin-left:auto;display:flex;gap:6px}footer button{padding:2px 9px;color:var(--ink);background:var(--pan)}
 @media(max-width:820px){body{height:auto;overflow:auto}[data-l] main{grid-template:"karteF" 34vh "buehne" 38vh "info" 62vh "liste" 70vh/1fr}[data-l="3"] main{grid-template:"karteF" 28vh "karteB" 28vh "buehne" 34vh "info" 62vh "liste" 70vh/1fr}}
 </style></head>
 <body data-l="1">
@@ -67,7 +68,7 @@ footer{display:flex;gap:6px 18px;flex-wrap:wrap;padding:0 14px 10px;color:var(--
 <section class="p cv" id="karteB"><label></label><canvas></canvas></section>
 <section class="p" id="info" aria-live="polite"></section></main>
 <section class="p" id="stl"></section>
-<footer id="tasten"></footer>
+<footer id="tasten"></footer><input type="file" id="datei" accept=".json,application/json" hidden>
 <script>const D=/*DATA*/0,EX=/*EXTRA*/0;</script>
 <script>
 // ---- Texts. {0}, {1} … are filled in by tr(). keyX are the letters that switch modes, so they fit the labels.
@@ -87,7 +88,8 @@ en:{top:'Top side',bottom:'Bottom side',map:'Map: {0}',flipped:'Bottom side, fli
  qty:'Quantity',value:'Value',parts:'Parts',place:'Storage place',asOf:' (as of {0})',footprint:'Footprint',picked:'{0} picked',showOnBoard:'{0}, show on the board',
  sure:'Really delete everything?',reset:'Reset',pS:'{0} of {1} kinds picked, {2} parts',pB:'{0} of {1} placed',pN:'{0} of {1} nets visible',pT:'{0} of {1} measured',
  hRow:'row',hPicked:'picked, next',hColors:'colors',hDark:'light / dark',hPart:'previous / next part',hNet:'previous / next net',hStep:'previous / next measurement',hUnsel:'deselect net',hNetCol:'net color',hKind:'other kind of part',hNet2:'other net',hPlaced:'placed',hShow:'show / hide',hBeep:'beeps, next',hNoBeep:'no beep, next',hSide:'flip board',hZoom:'zoom',hView:'view',hLang:'Deutsch',
- dnp:'Left out, do not populate: {0}',unfilled:'Some copper areas are not filled. In KiCad press B, save and create the page again.'},
+ dnp:'Left out, do not populate: {0}',unfilled:'Some copper areas are not filled. In KiCad press B, save and create the page again.',
+ ctrl:'Ctrl',save:'Save progress',load:'Load progress',file:'progress',badFile:'This is not a Platinen-BOM progress file.',otherBoard:'This file belongs to the board "{0}". Load it anyway?',replace:'Replace the current progress with the file from {0}?',dropped:'Loaded. {0} entries do not exist on this board any more and were left out.'},
 de:{top:'Oberseite',bottom:'Unterseite',map:'Karte: {0}',flipped:'Unterseite, gewendet',
  mS:'Stückliste',mB:'Bestücken',mN:'Netze',mT:'Testen',keyS:'s',keyB:'b',keyN:'n',keyT:'t',keyHide:'a',
  v1:'Werkbank',v1t:'Liste, Zoom, Karte und Details zugleich',v2:'Fokus',v2t:'Zoom groß, Schrift aus Abstand lesbar',v3:'Beide Seiten',v3t:'Ober- und Unterseite immer sichtbar',view:'Ansicht',list:'Liste',other:'English',
@@ -103,7 +105,8 @@ de:{top:'Oberseite',bottom:'Unterseite',map:'Karte: {0}',flipped:'Unterseite, ge
  qty:'Anzahl',value:'Wert',parts:'Bauteile',place:'Lagerort',asOf:' (Stand {0})',footprint:'Bauform',picked:'{0} herausgesucht',showOnBoard:'{0}, auf der Platine zeigen',
  sure:'Wirklich alles löschen?',reset:'Zurücksetzen',pS:'{0} von {1} Sorten herausgesucht, {2} Bauteile',pB:'{0} von {1} bestückt',pN:'{0} von {1} Netze eingeblendet',pT:'{0} von {1} gemessen',
  hRow:'Zeile',hPicked:'herausgesucht, weiter',hColors:'Farben',hDark:'hell / dunkel',hPart:'Bauteil zurück / weiter',hNet:'Netz zurück / weiter',hStep:'Messung zurück / weiter',hUnsel:'Netz abwählen',hNetCol:'Netzfarbe',hKind:'andere Bauteilsorte',hNet2:'anderes Netz',hPlaced:'bestückt',hShow:'ein- / ausblenden',hBeep:'piept, weiter',hNoBeep:'piept nicht, weiter',hSide:'Seite wechseln',hZoom:'Zoom',hView:'Ansicht',hLang:'English',
- dnp:'Weggelassen, nicht bestücken: {0}',unfilled:'Einige Kupferflächen sind nicht gefüllt. In KiCad B drücken, speichern und die Seite neu erzeugen.'}};
+ dnp:'Weggelassen, nicht bestücken: {0}',unfilled:'Einige Kupferflächen sind nicht gefüllt. In KiCad B drücken, speichern und die Seite neu erzeugen.',
+ ctrl:'Strg',save:'Stand sichern',load:'Stand laden',file:'stand',badFile:'Das ist keine Datei mit einem Platinen-BOM-Stand.',otherBoard:'Diese Datei gehört zur Platine „{0}“. Trotzdem laden?',replace:'Den jetzigen Stand durch die Datei vom {0} ersetzen?',dropped:'Geladen. {0} Einträge gibt es auf dieser Platine nicht mehr, sie wurden weggelassen.'}};
 let LANG=L10N[EX.lang]?EX.lang:'en';try{const l=localStorage.getItem('platinen-bom:lang');if(L10N[l])LANG=l}catch(e){}
 const tr=(k,...a)=>(L10N[LANG][k]??L10N.en[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]),K=k=>L10N[LANG][k];
 function sprache(){LANG=LANG=='en'?'de':'en';try{localStorage.setItem('platinen-bom:lang',LANG)}catch(e){}neu(true)}
@@ -137,8 +140,25 @@ const farbe=t=>farben[S.c].get(t[S.c]),nam=(x,w=S.c)=>w=='art'?tr(x):x||tr('noBl
 // ---- State, kept in the browser per board
 const S={l:1,m:'b',i:{s:0,b:0,n:0,t:0},hol:new Set,side:'F',z:1,done:new Set,vis:new Map,nf:{},erg:{},c:HAT?'blk':'art'};
 const KEY='platinen-bom:'+EX.name+':'+EX.id;
-try{const o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('bestueckung:'+EX.name)||'{}');if(o.l){Object.assign(S,{l:o.l,m:o.m,i:{...S.i,...o.i},erg:o.erg,hol:new Set((o.hol||[]).map(k=>zeilen.find(z=>k==z.k||k.endsWith('|'+z.val+'|'+z.fp))?.k).filter(Boolean)),nf:o.nf||{}});if(o.c=='art'||o.c=='blk'&&HAT)S.c=o.c;S.done=new Set(o.done.filter(r=>teile.some(t=>t.ref==r)));S.vis=new Map(o.vis.filter(v=>nets[v[0]]));S.i.s=Math.max(0,Math.min(S.i.s,zeilen.length-1));S.i.b=Math.max(0,Math.min(S.i.b,teile.length-1));S.i.n=Math.min(S.i.n,netL.length-1);S.i.t=Math.max(0,Math.min(S.i.t,steps.length-1));for(const k in S.erg)if(!steps.some(s=>s.k==k))delete S.erg[k];if(o.dark)document.documentElement.setAttribute('data-dark','')}}catch(e){}
-function merke(){try{localStorage.setItem(KEY,JSON.stringify({l:S.l,m:S.m,i:S.i,c:S.c,nf:S.nf,erg:S.erg,done:[...S.done],hol:[...S.hol],vis:[...S.vis],dark:document.documentElement.hasAttribute('data-dark')}))}catch(e){}}
+// Takes over a saved state, checked against this board because it can come from a file. Returns how many entries no longer fit.
+function laden(o){
+ const arr=x=>Array.isArray(x)?x:[],obj=x=>x&&typeof x=='object'?x:{},hex=f=>/^#[0-9a-f]{6}$/i.test(f),refs=new Set(teile.map(t=>t.ref)),keys=new Set(steps.map(s=>s.k)),netz=n=>Object.hasOwn(nets,n);
+ const done=arr(o.done).filter(r=>refs.has(r)),hol=arr(o.hol).map(k=>zeilen.find(z=>k==z.k||String(k).endsWith('|'+z.val+'|'+z.fp))?.k).filter(Boolean),erg=Object.entries(obj(o.erg)).filter(([k,v])=>keys.has(k)&&(v=='ok'||v=='x')),vis=arr(o.vis).filter(v=>Array.isArray(v)&&netz(v[0])&&hex(v[1])),nf=Object.entries(obj(o.nf)).filter(([n,f])=>netz(n)&&hex(f));
+ const pos=(k,n,min=0)=>Math.max(min,Math.min(n-1,Number.isInteger(obj(o.i)[k])?o.i[k]:0));
+ Object.assign(S,{done:new Set(done),hol:new Set(hol),erg:Object.fromEntries(erg),vis:new Map(vis),nf:Object.fromEntries(nf),l:[1,2,3].includes(o.l)?o.l:1,m:Object.hasOwn(MOD,o.m)?o.m:'b',i:{s:pos('s',zeilen.length),b:pos('b',teile.length),n:pos('n',netL.length,-1),t:pos('t',steps.length)}});
+ if(o.c=='art'||o.c=='blk'&&HAT)S.c=o.c;document.documentElement.toggleAttribute('data-dark',!!o.dark);
+ return arr(o.done).length-done.length+arr(o.hol).length-hol.length+Object.keys(obj(o.erg)).length-erg.length+arr(o.vis).length-vis.length}
+const stand=()=>({l:S.l,m:S.m,i:S.i,c:S.c,nf:S.nf,erg:S.erg,done:[...S.done],hol:[...S.hol],vis:[...S.vis],dark:document.documentElement.hasAttribute('data-dark')});
+try{const o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('bestueckung:'+EX.name)||'{}');if(o.l)laden(o)}catch(e){}
+function merke(){try{localStorage.setItem(KEY,JSON.stringify(stand()))}catch(e){}}
+// The same state as a file, for a backup or another computer
+function sichern(){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'platinen-bom',format:1,board:EX.name,saved:new Date().toISOString(),state:stand()},null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`${EX.name}-${tr('file')}-${new Date().toLocaleDateString('sv')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4)}
+async function oeffnen(f){let d;try{d=JSON.parse(await f.text())}catch(e){}
+ if(d?.app!='platinen-bom'||d.format!==1||!d.state||typeof d.state!='object')return alert(tr('badFile'));
+ if(d.board!=EX.name&&!confirm(tr('otherBoard',d.board)))return;
+ const t=new Date(d.saved),w=isNaN(t)?'?':t.toLocaleString(LANG,{dateStyle:'medium',timeStyle:'short'});
+ if((S.done.size||S.hol.size||Object.keys(S.erg).length)&&!confirm(tr('replace',w)))return;
+ const weg=laden(d.state);sicher=0;seiteAuto();neu(true);if(weg)alert(tr('dropped',weg))}
 const cur=()=>S.m=='s'?zeilen[S.i.s]:S.m=='b'?teile[S.i.b]:S.m=='n'?netL[S.i.n]:steps[S.i.t];
 // ---- Drawing
 const bb=D.edges_bbox,G=Math.PI/180;
@@ -254,7 +274,7 @@ function kopf(){body.dataset.l=S.l;body.dataset.m=S.m;document.documentElement.l
  const L=(q,s,t,aus)=>{const e=$(q);e.className='p cv '+s+(aus?' aus':'');e.querySelector('label').textContent=t};
  L('#buehne',S.side,SN(S.side));L('#karteF',S.l==3?'F':S.side,S.l==3?tr('top'):tr('map',SN(S.side)),S.l==3&&S.side!='F');L('#karteB','B',tr('flipped'),S.side!='B');
  const sp=tr('space'),H=S.m=='s'?[['↑  ↓','hRow'],[sp,'hPicked'],HAT&&['C','hColors'],['D','hDark']]:[['←  →',S.m=='b'?'hPart':S.m=='n'?'hNet':'hStep'],S.m=='n'&&['Esc','hUnsel'],S.m=='n'&&['C','hNetCol'],S.m=='b'&&HAT&&['C','hColors'],S.m!='n'&&['↑  ↓',S.m=='b'?'hKind':'hNet2'],[sp,S.m=='b'?'hPlaced':S.m=='n'?'hShow':'hBeep'],S.m=='t'&&['X','hNoBeep'],['F','hSide'],['+  −','hZoom'],['1  2  3','hView'],['D','hDark']];
- $('#tasten').innerHTML=H.filter(Boolean).map(k=>`<span><kbd>${k[0]}</kbd> ${tr(k[1])}</span>`).join('')}
+ $('#tasten').innerHTML=H.filter(Boolean).map(k=>`<span><kbd>${k[0]}</kbd> ${tr(k[1])}</span>`).join('')+`<div><button data-a="save">${tr('save')} <kbd>${tr('ctrl')}+S</kbd></button><button data-a="load">${tr('load')} <kbd>${tr('ctrl')}+O</kbd></button></div>`}
 function neu(sofort){kopf();if(S.m=='s'){stueckliste();return merke()}liste();info();fahre(sofort);merke()}
 function seiteAuto(){const k=cur();if(!k||S.m=='s')return false;const s=S.m=='b'?k.g.s:S.m=='t'?(k.a.layers.includes(S.side)&&k.b.layers.includes(S.side)?S.side:k.s):nets[k].some(p=>p.layers.includes(S.side))?S.side:nets[k][0].layers[0];const w=s!=S.side;S.side=s;return w}
 // Set the color of a net; yellow = default. A net with its own color stays visible.
@@ -267,10 +287,10 @@ function tu(x){const k=cur();if(!k)return;if(S.m=='s'){if(S.hol.delete(k.k))retu
 function modus(m){sicher=0;S.m=m;neu(seiteAuto())}
 function layout(l){S.l=l;kopf();neu(true)}
 function fw(){if(HAT){S.c=S.c=='blk'?'art':'blk';S.m=='s'?stueckliste():liste();merke()}}
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input'))return;const k=e.key.length==1?e.key.toLowerCase():e.key,md=Object.keys(MOD).find(m=>K('key'+MOD[m])==k);if(md){e.preventDefault();return modus(md)}const A={ArrowRight:()=>geh(S.i[S.m]+1),ArrowLeft:()=>geh(S.i[S.m]-1),ArrowDown:()=>sprung(1),ArrowUp:()=>sprung(-1),' ':()=>tu(),x:()=>S.m=='t'&&tu(1),[K('keyHide')]:()=>{if(S.m=='n'){S.vis.clear();neu()}},l:()=>sprache(),f:()=>{if(S.m=='s')return;S.side=S.side=='F'?'B':'F';neu(true)},'+':()=>{S.z=Math.min(4,S.z*1.25);fahre()},'-':()=>{S.z=Math.max(.4,S.z/1.25);fahre()},d:()=>{body.parentNode.toggleAttribute('data-dark');merke()},c:()=>S.m=='n'?naechsteFarbe():(S.m=='b'||S.m=='s')&&fw(),Escape:()=>ab(),1:()=>S.m!='s'&&layout(1),2:()=>S.m!='s'&&layout(2),3:()=>S.m!='s'&&layout(3)}[k];if(A){e.preventDefault();A()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button'),z=e.target.closest('tr.z');if(b?.dataset.r){S.i.b=+b.dataset.r;return modus('b')}if(z){const i=+z.dataset.z,k=zeilen[i].k;S.i.s=i;S.hol.delete(k)||S.hol.add(k);return neu()}if(!b)return;b.blur();const d=b.dataset;if(d.f){netzfarbe(d.f);neu()}else if(d.l)layout(+d.l);else if(d.m)modus(d.m);else if(d.i){if(S.m=='n'&&+d.i==S.i.n)ab();else geh(+d.i)}else if(d.a=='ab')ab();else if(d.a=='farbe')fw();else if(b.id=='reset'){if(!sicher){sicher=1;kopf()}else{sicher=0;if(S.m=='s')S.hol.clear();else if(S.m=='b')S.done.clear();else S.erg={};geh(0)}}else if(b.id=='spr')sprache();else if(d.a=='tu')tu();else if(d.a=='x')tu(1);else if(d.a=='leer'){S.vis.clear();neu()}else if(b.id=='seite'){S.side=S.side=='F'?'B':'F';neu(true)}});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&/^[so]$/i.test(e.key)){e.preventDefault();return e.key.toLowerCase()=='s'?sichern():$('#datei').click()}if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input'))return;const k=e.key.length==1?e.key.toLowerCase():e.key,md=Object.keys(MOD).find(m=>K('key'+MOD[m])==k);if(md){e.preventDefault();return modus(md)}const A={ArrowRight:()=>geh(S.i[S.m]+1),ArrowLeft:()=>geh(S.i[S.m]-1),ArrowDown:()=>sprung(1),ArrowUp:()=>sprung(-1),' ':()=>tu(),x:()=>S.m=='t'&&tu(1),[K('keyHide')]:()=>{if(S.m=='n'){S.vis.clear();neu()}},l:()=>sprache(),f:()=>{if(S.m=='s')return;S.side=S.side=='F'?'B':'F';neu(true)},'+':()=>{S.z=Math.min(4,S.z*1.25);fahre()},'-':()=>{S.z=Math.max(.4,S.z/1.25);fahre()},d:()=>{body.parentNode.toggleAttribute('data-dark');merke()},c:()=>S.m=='n'?naechsteFarbe():(S.m=='b'||S.m=='s')&&fw(),Escape:()=>ab(),1:()=>S.m!='s'&&layout(1),2:()=>S.m!='s'&&layout(2),3:()=>S.m!='s'&&layout(3)}[k];if(A){e.preventDefault();A()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button'),z=e.target.closest('tr.z');if(b?.dataset.r){S.i.b=+b.dataset.r;return modus('b')}if(z){const i=+z.dataset.z,k=zeilen[i].k;S.i.s=i;S.hol.delete(k)||S.hol.add(k);return neu()}if(!b)return;b.blur();const d=b.dataset;if(d.f){netzfarbe(d.f);neu()}else if(d.l)layout(+d.l);else if(d.m)modus(d.m);else if(d.i){if(S.m=='n'&&+d.i==S.i.n)ab();else geh(+d.i)}else if(d.a=='ab')ab();else if(d.a=='farbe')fw();else if(d.a=='save')sichern();else if(d.a=='load')$('#datei').click();else if(b.id=='reset'){if(!sicher){sicher=1;kopf()}else{sicher=0;if(S.m=='s')S.hol.clear();else if(S.m=='b')S.done.clear();else S.erg={};geh(0)}}else if(b.id=='spr')sprache();else if(d.a=='tu')tu();else if(d.a=='x')tu(1);else if(d.a=='leer'){S.vis.clear();neu()}else if(b.id=='seite'){S.side=S.side=='F'?'B':'F';neu(true)}});
 document.addEventListener('input',e=>{if(e.target.type=='color'){netzfarbe(e.target.value);liste();alles();merke()}});
-document.addEventListener('change',e=>{if(e.target.type=='color'){e.target.blur();neu()}});
+document.addEventListener('change',e=>{if(e.target.id=='datei'){const f=e.target.files[0];if(f)oeffnen(f).finally(()=>e.target.value='')}if(e.target.type=='color'){e.target.blur();neu()}});
 new ResizeObserver(()=>{passe();fahre(true)}).observe($('#buehne'));
 seiteAuto();neu(true);
 </script></body></html>

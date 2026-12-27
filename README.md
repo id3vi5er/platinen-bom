@@ -22,7 +22,7 @@ Turns a KiCad board into one HTML page that guides you through picking, placing 
 
 ![Continuity test with the points A and B](images/test.jpg)
 
-There are three views: **Workbench**, **Focus** and **Both sides**. Your progress is kept in the browser.
+There are three views: **Workbench**, **Focus** and **Both sides**. Your progress is kept in the browser. **Save progress** writes it to a file, **Load progress** brings it back, also on another computer.
 
 ## Install
 
@@ -65,6 +65,7 @@ On Windows you can also drag the board onto `Drop board here.bat`.
 | <kbd>Esc</kbd> | deselect net |
 | <kbd>D</kbd> | light / dark |
 | <kbd>L</kbd> | English / German |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> <kbd>Ctrl</kbd>+<kbd>O</kbd> | save progress to a file, load it |
 
 ## Settings
 
